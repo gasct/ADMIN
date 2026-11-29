@@ -15,12 +15,13 @@
 :root{
   --bg:#050505;
   --panel:#0d0d0f;
-  --panel2:#111114;
   --red:#ff1744;
   --red2:#a90024;
   --white:#f5f5f7;
   --muted:#85858d;
   --border:rgba(255,255,255,.08);
+  --green:#20d47a;
+  --yellow:#ffc107;
 }
 
 html{
@@ -37,10 +38,7 @@ body{
   min-height:100vh;
 }
 
-button,
-input,
-textarea,
-select{
+button,input,textarea,select{
   font:inherit;
 }
 
@@ -48,9 +46,7 @@ button{
   cursor:pointer;
 }
 
-/* =========================
-   LOADING
-========================= */
+/* ================= LOADING ================= */
 
 .loading{
   position:fixed;
@@ -79,9 +75,7 @@ button{
   }
 }
 
-/* =========================
-   LOGIN
-========================= */
+/* ================= LOGIN ================= */
 
 #loginPage{
   min-height:100vh;
@@ -124,9 +118,7 @@ button{
   margin-bottom:28px;
 }
 
-/* =========================
-   FORM
-========================= */
+/* ================= FORM ================= */
 
 .field{
   margin-bottom:15px;
@@ -173,9 +165,7 @@ input[type="checkbox"]{
   accent-color:var(--red);
 }
 
-/* =========================
-   BUTTON
-========================= */
+/* ================= BUTTON ================= */
 
 .btn{
   border:0;
@@ -215,9 +205,7 @@ input[type="checkbox"]{
   transform:none;
 }
 
-/* =========================
-   APP
-========================= */
+/* ================= APP ================= */
 
 #app{
   display:none;
@@ -268,9 +256,7 @@ input[type="checkbox"]{
   margin-top:3px;
 }
 
-/* =========================
-   SIDEBAR
-========================= */
+/* ================= SIDEBAR ================= */
 
 .sidebar{
   position:fixed;
@@ -314,9 +300,7 @@ input[type="checkbox"]{
   border-left:2px solid var(--red);
 }
 
-/* =========================
-   MAIN
-========================= */
+/* ================= MAIN ================= */
 
 .main{
   margin-left:245px;
@@ -349,9 +333,7 @@ input[type="checkbox"]{
   margin-top:6px;
 }
 
-/* =========================
-   STATS
-========================= */
+/* ================= STATS ================= */
 
 .stats{
   display:grid;
@@ -378,9 +360,42 @@ input[type="checkbox"]{
   margin-top:8px;
 }
 
-/* =========================
-   PANEL
-========================= */
+/* ================= STATUS ================= */
+
+.status{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:13px 15px;
+  margin-top:15px;
+  border-radius:12px;
+  background:#09090b;
+  border:1px solid var(--border);
+}
+
+.status-dot{
+  width:9px;
+  height:9px;
+  flex:none;
+  border-radius:50%;
+  background:#777;
+}
+
+.status-dot.green{
+  background:var(--green);
+  box-shadow:0 0 12px rgba(32,212,122,.5);
+}
+
+.status-dot.red{
+  background:var(--red);
+  box-shadow:0 0 12px rgba(255,23,68,.5);
+}
+
+.status-dot.yellow{
+  background:var(--yellow);
+}
+
+/* ================= PANEL ================= */
 
 .panel{
   padding:22px;
@@ -394,9 +409,7 @@ input[type="checkbox"]{
   margin-bottom:15px;
 }
 
-/* =========================
-   FORM GRID
-========================= */
+/* ================= FORM GRID ================= */
 
 .form-grid{
   display:grid;
@@ -408,9 +421,7 @@ input[type="checkbox"]{
   grid-column:1/-1;
 }
 
-/* =========================
-   TABLE
-========================= */
+/* ================= TABLE ================= */
 
 .table-wrap{
   overflow-x:auto;
@@ -452,9 +463,7 @@ td{
   color:#666;
 }
 
-/* =========================
-   MODAL
-========================= */
+/* ================= MODAL ================= */
 
 .modal{
   position:fixed;
@@ -499,9 +508,7 @@ td{
   font-size:20px;
 }
 
-/* =========================
-   TOAST
-========================= */
+/* ================= TOAST ================= */
 
 .toast{
   position:fixed;
@@ -517,7 +524,6 @@ td{
   transform:translateY(120px);
   opacity:0;
   transition:.3s;
-  line-height:1.5;
 }
 
 .toast.show{
@@ -525,32 +531,7 @@ td{
   opacity:1;
 }
 
-/* =========================
-   STATUS
-========================= */
-
-.status-dot{
-  display:inline-block;
-  width:8px;
-  height:8px;
-  border-radius:50%;
-  background:#555;
-  margin-right:7px;
-}
-
-.status-dot.online{
-  background:#27d17f;
-  box-shadow:0 0 12px rgba(39,209,127,.5);
-}
-
-.status-dot.error{
-  background:#ff1744;
-  box-shadow:0 0 12px rgba(255,23,68,.5);
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
+/* ================= RESPONSIVE ================= */
 
 @media(max-width:850px){
 
@@ -638,9 +619,7 @@ td{
 
 <body>
 
-<!-- =========================
-     LOADING
-========================= -->
+<!-- ================= LOADING ================= -->
 
 <div id="loading" class="loading">
 
@@ -653,9 +632,7 @@ td{
 </div>
 
 
-<!-- =========================
-     LOGIN
-========================= -->
+<!-- ================= LOGIN ================= -->
 
 <section id="loginPage">
 
@@ -685,7 +662,6 @@ td{
           id="email"
           type="email"
           placeholder="Enter admin email"
-          autocomplete="username"
           required
         >
 
@@ -702,7 +678,6 @@ td{
           id="password"
           type="password"
           placeholder="Enter password"
-          autocomplete="current-password"
           required
         >
 
@@ -725,9 +700,7 @@ td{
 </section>
 
 
-<!-- =========================
-     ADMIN APP
-========================= -->
+<!-- ================= ADMIN APP ================= -->
 
 <div id="app">
 
@@ -765,9 +738,7 @@ td{
 </header>
 
 
-<!-- =========================
-     SIDEBAR
-========================= -->
+<!-- ================= SIDEBAR ================= -->
 
 <aside class="sidebar">
 
@@ -889,14 +860,12 @@ td{
 </aside>
 
 
-<!-- =========================
-     MAIN
-========================= -->
+<!-- ================= MAIN ================= -->
 
 <main class="main">
 
 
-<!-- DASHBOARD -->
+<!-- ================= DASHBOARD ================= -->
 
 <section
   id="dashboard"
@@ -982,26 +951,8 @@ td{
       Firebase Status
     </h3>
 
+
     <p style="color:#777;font-size:13px">
-
-      <span
-        id="firebaseDot"
-        class="status-dot"
-      ></span>
-
-      <span id="firebaseStatus">
-        Checking connection...
-      </span>
-
-    </p>
-
-    <p
-      style="
-        color:#777;
-        font-size:13px;
-        margin-top:10px
-      "
-    >
 
       Connected Project:
 
@@ -1011,12 +962,78 @@ td{
 
     </p>
 
+
+    <div class="status">
+
+      <span
+        id="statusDot"
+        class="status-dot yellow"
+      ></span>
+
+      <span
+        id="firebaseStatus"
+        style="color:#aaa;font-size:13px"
+      >
+        Checking Firestore...
+      </span>
+
+    </div>
+
+
+    <div style="
+      display:flex;
+      gap:10px;
+      margin-top:15px;
+      flex-wrap:wrap;
+    ">
+
+      <button
+        id="testFirestoreButton"
+        class="btn btn-primary"
+        type="button"
+      >
+        Test Firestore
+      </button>
+
+      <span
+        id="testResult"
+        style="
+          display:flex;
+          align-items:center;
+          color:#666;
+          font-size:12px;
+        "
+      ></span>
+
+    </div>
+
+  </div>
+
+
+  <div class="panel">
+
+    <h3>
+      Database Collections
+    </h3>
+
+    <p style="
+      color:#777;
+      font-size:13px;
+      line-height:1.7;
+    ">
+
+      Collections are created automatically when the
+      first document is saved. You do not need to
+      create them manually.
+
+    </p>
+
   </div>
 
 </section>
 
 
-<!-- UPDATES -->
+<!-- ================= UPDATES ================= -->
 
 <section
   id="updates"
@@ -1037,6 +1054,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="updates"
@@ -1047,6 +1065,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="updatesTable"></div>
@@ -1056,7 +1075,7 @@ td{
 </section>
 
 
-<!-- CALENDAR -->
+<!-- ================= CALENDAR ================= -->
 
 <section
   id="calendar"
@@ -1077,6 +1096,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="calendar"
@@ -1087,6 +1107,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="calendarTable"></div>
@@ -1096,7 +1117,7 @@ td{
 </section>
 
 
-<!-- PYQ -->
+<!-- ================= PYQ ================= -->
 
 <section
   id="pyq"
@@ -1117,6 +1138,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="pyq"
@@ -1127,6 +1149,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="pyqTable"></div>
@@ -1136,7 +1159,7 @@ td{
 </section>
 
 
-<!-- MATERIALS -->
+<!-- ================= MATERIALS ================= -->
 
 <section
   id="materials"
@@ -1157,6 +1180,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="materials"
@@ -1167,6 +1191,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="materialsTable"></div>
@@ -1176,7 +1201,7 @@ td{
 </section>
 
 
-<!-- NOTICES -->
+<!-- ================= NOTICES ================= -->
 
 <section
   id="notices"
@@ -1197,6 +1222,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="notices"
@@ -1207,6 +1233,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="noticesTable"></div>
@@ -1216,7 +1243,7 @@ td{
 </section>
 
 
-<!-- DWD -->
+<!-- ================= DWD ================= -->
 
 <section
   id="dwd"
@@ -1237,6 +1264,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="dwd"
@@ -1247,6 +1275,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="dwdTable"></div>
@@ -1256,7 +1285,7 @@ td{
 </section>
 
 
-<!-- ABOUT -->
+<!-- ================= ABOUT ================= -->
 
 <section
   id="about"
@@ -1277,6 +1306,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="about"
@@ -1287,6 +1317,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="aboutTable"></div>
@@ -1296,7 +1327,7 @@ td{
 </section>
 
 
-<!-- MEMBERS -->
+<!-- ================= MEMBERS ================= -->
 
 <section
   id="members"
@@ -1317,6 +1348,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="members"
@@ -1327,6 +1359,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="membersTable"></div>
@@ -1336,7 +1369,7 @@ td{
 </section>
 
 
-<!-- ACTIVITIES -->
+<!-- ================= ACTIVITIES ================= -->
 
 <section
   id="activities"
@@ -1357,6 +1390,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="activities"
@@ -1367,6 +1401,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="activitiesTable"></div>
@@ -1376,7 +1411,7 @@ td{
 </section>
 
 
-<!-- GALLERY -->
+<!-- ================= GALLERY ================= -->
 
 <section
   id="gallery"
@@ -1397,6 +1432,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="gallery"
@@ -1407,6 +1443,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="galleryTable"></div>
@@ -1416,7 +1453,7 @@ td{
 </section>
 
 
-<!-- MAGAZINE -->
+<!-- ================= MAGAZINE ================= -->
 
 <section
   id="magazine"
@@ -1437,6 +1474,7 @@ td{
 
     </div>
 
+
     <button
       class="btn btn-primary add-button"
       data-type="magazine"
@@ -1447,6 +1485,7 @@ td{
 
   </div>
 
+
   <div class="panel">
 
     <div id="magazineTable"></div>
@@ -1455,15 +1494,12 @@ td{
 
 </section>
 
-
 </main>
 
 </div>
 
 
-<!-- =========================
-     FORM MODAL
-========================= -->
+<!-- ================= FORM MODAL ================= -->
 
 <div
   id="modal"
@@ -1477,6 +1513,7 @@ td{
       <h2 id="modalTitle">
         Add Entry
       </h2>
+
 
       <button
         class="close"
@@ -1500,13 +1537,11 @@ td{
       ></div>
 
 
-      <div
-        style="
-          display:flex;
-          gap:10px;
-          margin-top:20px
-        "
-      >
+      <div style="
+        display:flex;
+        gap:10px;
+        margin-top:20px;
+      ">
 
         <button
           id="saveButton"
@@ -1534,19 +1569,15 @@ td{
 </div>
 
 
-<!-- TOAST -->
-
 <div
   id="toast"
   class="toast"
 ></div>
 
 
-<script type="module">
+<!-- ================= FIREBASE ================= -->
 
-/* =====================================================
-   FIREBASE IMPORTS
-===================================================== */
+<script type="module">
 
 import {
   initializeApp
@@ -1564,7 +1595,7 @@ from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
 
 
 import {
-  getFirestore,
+  initializeFirestore,
   collection,
   addDoc,
   getDocs,
@@ -1604,17 +1635,28 @@ const firebaseConfig = {
 
 
 /* =====================================================
-   INITIALIZE
+   INITIALIZE FIREBASE
 ===================================================== */
 
-const firebaseApp =
+const app =
 initializeApp(firebaseConfig);
 
+
 const auth =
-getAuth(firebaseApp);
+getAuth(app);
+
+
+/*
+  IMPORTANT:
+  Firestore is initialized with long polling.
+  This helps when the normal WebChannel connection
+  has trouble on mobile browsers or certain networks.
+*/
 
 const db =
-getFirestore(firebaseApp);
+initializeFirestore(app,{
+  experimentalAutoDetectLongPolling:true
+});
 
 
 /* =====================================================
@@ -1655,90 +1697,165 @@ const collections = {
 const formDefinitions = {
 
   updates:[
+
     ["title","Title","text",true],
+
     ["description","Description","textarea",true],
+
     ["date","Date","date",true],
+
     ["imageURL","Image URL","url",false],
+
     ["pdfURL","PDF / Link URL","url",false]
+
   ],
+
 
   calendar:[
+
     ["academicYear","Academic Year","text",true],
+
     ["event","Event","text",true],
+
     ["date","Date","date",true],
+
     ["description","Description","textarea",false],
+
     ["pdfURL","PDF URL","url",false]
+
   ],
+
 
   pyq:[
+
     ["department","Department","department",true],
+
     ["semester","Semester","semester",true],
+
     ["subject","Subject","text",true],
+
     ["year","Year","number",true],
+
     ["pdfURL","Question Paper URL","url",true]
+
   ],
+
 
   materials:[
+
     ["department","Department","department",true],
+
     ["semester","Semester","semester",true],
+
     ["subject","Subject","text",true],
+
     ["title","Title","text",true],
+
     ["description","Description","textarea",false],
+
     ["fileURL","Material URL","url",true]
+
   ],
+
 
   notices:[
+
     ["title","Title","text",true],
+
     ["content","Notice Content","textarea",true],
+
     ["date","Date","date",true],
+
     ["pdfURL","PDF / Link URL","url",false],
+
     ["pinned","Pinned / Important","checkbox",false]
+
   ],
+
 
   dwd:[
+
     ["name","File Name","text",true],
+
     ["category","Category","text",true],
+
     ["description","Description","textarea",false],
+
     ["fileURL","Download URL","url",true],
+
     ["date","Date","date",true]
+
   ],
+
 
   about:[
+
     ["title","Title","text",true],
+
     ["content","About Content","textarea",true]
+
   ],
+
 
   members:[
+
     ["name","Member Name","text",true],
+
     ["position","Position","text",true],
+
     ["course","Course / Department","text",false],
+
     ["imageURL","Image URL","url",false],
+
     ["order","Display Order","number",false]
+
   ],
+
 
   activities:[
+
     ["title","Activity Title","text",true],
+
     ["description","Description","textarea",true],
+
     ["date","Date","date",true],
+
     ["imageURL","Image URL","url",false],
+
     ["linkURL","More Info URL","url",false]
+
   ],
+
 
   gallery:[
+
     ["title","Title","text",true],
+
     ["imageURL","Image URL","url",true],
+
     ["caption","Caption","text",false],
+
     ["date","Date","date",false]
+
   ],
 
+
   magazine:[
+
     ["title","Magazine Title","text",true],
+
     ["year","Year","number",true],
+
     ["volume","Volume","text",false],
+
     ["description","Description","textarea",false],
+
     ["coverURL","Cover Image URL","url",true],
+
     ["pdfURL","Digital Copy PDF URL","url",true],
+
     ["featured","Featured Issue","checkbox",false]
+
   ]
 
 };
@@ -1754,14 +1871,7 @@ let currentCollection = null;
 
 let editingId = null;
 
-
-/*
-   Records are stored here for Edit buttons.
-   This avoids putting large JSON objects inside
-   HTML data attributes.
-*/
-
-const recordsCache = {};
+let editingData = {};
 
 
 /* =====================================================
@@ -1795,11 +1905,14 @@ document.getElementById("modalTitle");
 const saveButton =
 document.getElementById("saveButton");
 
-const firebaseDot =
-document.getElementById("firebaseDot");
-
 const firebaseStatus =
 document.getElementById("firebaseStatus");
+
+const statusDot =
+document.getElementById("statusDot");
+
+const testResult =
+document.getElementById("testResult");
 
 
 /* =====================================================
@@ -1808,7 +1921,7 @@ document.getElementById("firebaseStatus");
 
 function withTimeout(
   promise,
-  milliseconds = 12000
+  milliseconds=15000
 ){
 
   return Promise.race([
@@ -1823,11 +1936,11 @@ function withTimeout(
 
             const error =
             new Error(
-              "Firestore request timed out after 12 seconds. Check Firestore, Rules and internet connection."
+              "Firestore connection timeout. Check Firestore Database, Rules and network."
             );
 
             error.code =
-            "firestore/timeout";
+            "firestore-timeout";
 
             reject(error);
 
@@ -1849,32 +1962,14 @@ function withTimeout(
 
 function setFirebaseStatus(
   type,
-  text
+  message
 ){
 
   firebaseStatus.textContent =
-  text;
+  message;
 
-  firebaseDot.classList.remove(
-    "online",
-    "error"
-  );
-
-  if(type==="online"){
-
-    firebaseDot.classList.add(
-      "online"
-    );
-
-  }
-
-  if(type==="error"){
-
-    firebaseDot.classList.add(
-      "error"
-    );
-
-  }
+  statusDot.className =
+  "status-dot " + type;
 
 }
 
@@ -1900,6 +1995,7 @@ loginForm.addEventListener(
     .getElementById("password")
     .value;
 
+
     if(!email || !password){
 
       showToast(
@@ -1912,9 +2008,9 @@ loginForm.addEventListener(
 
 
     const button =
-    document.getElementById(
-      "loginButton"
-    );
+    document
+    .getElementById("loginButton");
+
 
     button.disabled=true;
 
@@ -1930,8 +2026,9 @@ loginForm.addEventListener(
           email,
           password
         ),
-        12000
+        15000
       );
+
 
       showToast(
         "Login successful."
@@ -1945,6 +2042,7 @@ loginForm.addEventListener(
         "LOGIN ERROR:",
         error
       );
+
 
       showToast(
         friendlyError(error)
@@ -1987,19 +2085,17 @@ onAuthStateChanged(
 
 
       setFirebaseStatus(
-        "online",
-        "Authenticated. Checking Firestore..."
+        "yellow",
+        "Checking Firestore connection..."
       );
 
 
       /*
-        Only load dashboard counts.
-        Other collections are loaded when
-        their section is opened.
+        Do not block the entire dashboard
+        if one collection takes time.
       */
 
-      await loadDashboardCounts();
-
+      loadAll();
 
     }
 
@@ -2012,8 +2108,8 @@ onAuthStateChanged(
       "none";
 
       setFirebaseStatus(
-        "error",
-        "Not signed in"
+        "",
+        "Not connected"
       );
 
     }
@@ -2056,76 +2152,65 @@ document
 
 document
 .querySelectorAll(".nav-btn")
-.forEach(button=>{
+.forEach(
+  button=>{
 
-  button.addEventListener(
-    "click",
-    async()=>{
+    button.addEventListener(
+      "click",
+      ()=>{
 
-      const id =
-      button.dataset.page;
+        const id =
+        button.dataset.page;
 
 
-      document
-      .querySelectorAll(".page")
-      .forEach(page=>{
+        document
+        .querySelectorAll(".page")
+        .forEach(
+          page=>{
 
-        page.classList.remove(
-          "active"
+            page.classList.remove(
+              "active"
+            );
+
+          }
         );
 
-      });
+
+        const target =
+        document.getElementById(id);
 
 
-      const target =
-      document.getElementById(id);
+        if(target){
+
+          target.classList.add(
+            "active"
+          );
+
+        }
 
 
-      if(target){
+        document
+        .querySelectorAll(".nav-btn")
+        .forEach(
+          btn=>{
 
-        target.classList.add(
+            btn.classList.remove(
+              "active"
+            );
+
+          }
+        );
+
+
+        button.classList.add(
           "active"
         );
 
       }
+    );
 
-
-      document
-      .querySelectorAll(".nav-btn")
-      .forEach(btn=>{
-
-        btn.classList.remove(
-          "active"
-        );
-
-      });
-
-
-      button.classList.add(
-        "active"
-      );
-
-
-      /*
-        Load the collection only when
-        user opens that section.
-      */
-
-      if(
-        id !== "dashboard" &&
-        collections[id]
-      ){
-
-        await loadCollection(
-          collections[id]
-        );
-
-      }
-
-    }
-  );
-
-});
+  }
+);
 
 
 /* =====================================================
@@ -2134,24 +2219,139 @@ document
 
 document
 .querySelectorAll(".add-button")
-.forEach(button=>{
+.forEach(
+  button=>{
 
-  button.addEventListener(
-    "click",
-    ()=>{
+    button.addEventListener(
+      "click",
+      ()=>{
 
-      openForm(
-        button.dataset.type
-      );
+        openForm(
+          button.dataset.type
+        );
 
-    }
-  );
+      }
+    );
 
-});
+  }
+);
 
 
 /* =====================================================
-   DEPARTMENT HTML
+   TEST FIRESTORE BUTTON
+===================================================== */
+
+document
+.getElementById("testFirestoreButton")
+.addEventListener(
+  "click",
+  testFirestore
+);
+
+
+async function testFirestore(){
+
+  const button =
+  document.getElementById(
+    "testFirestoreButton"
+  );
+
+
+  button.disabled=true;
+
+  button.textContent=
+  "Testing...";
+
+
+  testResult.textContent=
+  "";
+
+
+  setFirebaseStatus(
+    "yellow",
+    "Testing Firestore..."
+  );
+
+
+  try{
+
+    /*
+      Reading a collection that may not exist
+      is safe. It returns an empty snapshot.
+    */
+
+    const snapshot =
+    await withTimeout(
+      getDocs(
+        collection(
+          db,
+          "college_updates"
+        )
+      ),
+      15000
+    );
+
+
+    console.log(
+      "FIRESTORE TEST SUCCESS:",
+      snapshot.size
+    );
+
+
+    setFirebaseStatus(
+      "green",
+      "Firestore connected successfully."
+    );
+
+
+    testResult.textContent=
+    "Connection OK";
+
+
+    showToast(
+      "Firestore connection successful."
+    );
+
+  }
+
+  catch(error){
+
+    console.error(
+      "FIRESTORE TEST ERROR:",
+      error
+    );
+
+
+    setFirebaseStatus(
+      "red",
+      friendlyError(error)
+    );
+
+
+    testResult.textContent=
+    "Connection failed";
+
+
+    showToast(
+      friendlyError(error)
+    );
+
+  }
+
+  finally{
+
+    button.disabled=false;
+
+    button.textContent=
+    "Test Firestore";
+
+  }
+
+}
+
+
+/* =====================================================
+   DEPARTMENT
 ===================================================== */
 
 function departmentHTML(
@@ -2161,9 +2361,7 @@ function departmentHTML(
 
   return `
 
-    <select
-      name="${name}"
-    >
+    <select name="${name}" required>
 
       <option value="">
         Select Department
@@ -2205,7 +2403,7 @@ function departmentHTML(
 
 
 /* =====================================================
-   SEMESTER HTML
+   SEMESTER
 ===================================================== */
 
 function semesterHTML(
@@ -2217,6 +2415,7 @@ function semesterHTML(
 
     <select
       name="${name}"
+      required
     >
 
       <option value="">
@@ -2236,11 +2435,7 @@ function semesterHTML(
 
       <option
         value="${i}"
-        ${
-          String(value)===String(i)
-          ? "selected"
-          : ""
-        }
+        ${String(value)===String(i)?"selected":""}
       >
         Semester ${i}
       </option>
@@ -2272,25 +2467,17 @@ function openForm(
   data={}
 ){
 
-  if(!formDefinitions[type]){
-
-    showToast(
-      "Invalid form type."
-    );
-
-    return;
-
-  }
-
-
-  currentType =
+  currentType=
   type;
 
-  currentCollection =
+  currentCollection=
   collections[type];
 
-  editingId =
+  editingId=
   id;
+
+  editingData=
+  data || {};
 
 
   modalTitle.textContent =
@@ -2307,10 +2494,7 @@ function openForm(
     ([name,label,inputType,required])=>{
 
 
-      if(
-        inputType ===
-        "textarea"
-      ){
+      if(inputType==="textarea"){
 
         html+=`
 
@@ -2320,21 +2504,14 @@ function openForm(
 
               ${label}
 
-              ${
-                required
-                ? " *"
-                : ""
-              }
+              ${required ? " *" : ""}
 
             </label>
 
+
             <textarea
               name="${name}"
-              ${
-                required
-                ? "required"
-                : ""
-              }
+              ${required ? "required" : ""}
               placeholder="${label}"
             >${escapeHTML(
               data[name] ?? ""
@@ -2347,10 +2524,7 @@ function openForm(
       }
 
 
-      else if(
-        inputType ===
-        "checkbox"
-      ){
+      else if(inputType==="checkbox"){
 
         html+=`
 
@@ -2360,23 +2534,18 @@ function openForm(
               ${label}
             </label>
 
-            <div
-              style="
-                padding:13px;
-                background:#08080a;
-                border:1px solid var(--border);
-                border-radius:12px
-              "
-            >
+
+            <div style="
+              padding:13px;
+              background:#08080a;
+              border:1px solid var(--border);
+              border-radius:12px;
+            ">
 
               <input
                 type="checkbox"
                 name="${name}"
-                ${
-                  data[name]
-                  ? "checked"
-                  : ""
-                }
+                ${data[name] ? "checked" : ""}
               >
 
             </div>
@@ -2388,10 +2557,7 @@ function openForm(
       }
 
 
-      else if(
-        inputType ===
-        "department"
-      ){
+      else if(inputType==="department"){
 
         html+=`
 
@@ -2413,10 +2579,7 @@ function openForm(
       }
 
 
-      else if(
-        inputType ===
-        "semester"
-      ){
+      else if(inputType==="semester"){
 
         html+=`
 
@@ -2448,13 +2611,10 @@ function openForm(
 
               ${label}
 
-              ${
-                required
-                ? " *"
-                : ""
-              }
+              ${required ? " *" : ""}
 
             </label>
+
 
             <input
               name="${name}"
@@ -2462,11 +2622,7 @@ function openForm(
               value="${escapeAttr(
                 data[name] ?? ""
               )}"
-              ${
-                required
-                ? "required"
-                : ""
-              }
+              ${required ? "required" : ""}
               placeholder="${label}"
             >
 
@@ -2480,7 +2636,7 @@ function openForm(
   );
 
 
-  formFields.innerHTML =
+  formFields.innerHTML=
   html;
 
 
@@ -2501,9 +2657,11 @@ function closeModal(){
     "show"
   );
 
+
   dataForm.reset();
 
   formFields.innerHTML="";
+
 
   currentType=null;
 
@@ -2511,13 +2669,13 @@ function closeModal(){
 
   editingId=null;
 
+  editingData={};
+
 }
 
 
 document
-.getElementById(
-  "closeModalButton"
-)
+.getElementById("closeModalButton")
 .addEventListener(
   "click",
   closeModal
@@ -2525,9 +2683,7 @@ document
 
 
 document
-.getElementById(
-  "cancelButton"
-)
+.getElementById("cancelButton")
 .addEventListener(
   "click",
   closeModal
@@ -2556,7 +2712,7 @@ dataForm.addEventListener(
     ){
 
       showToast(
-        "Form session expired. Open the form again."
+        "Form session expired. Please open the form again."
       );
 
       return;
@@ -2564,198 +2720,129 @@ dataForm.addEventListener(
     }
 
 
-    /*
-      Collect data safely.
-    */
-
-    const data={};
-
-    let validationFailed=false;
-
-
-    for(
-      const definition
-      of formDefinitions[currentType]
-    ){
-
-      const [
-        name,
-        label,
-        inputType,
-        required
-      ] = definition;
-
-
-      if(
-        inputType ===
-        "checkbox"
-      ){
-
-        const checkbox =
-        dataForm.querySelector(
-          `[name="${name}"]`
-        );
-
-        data[name] =
-        checkbox
-        ? checkbox.checked
-        : false;
-
-        continue;
-
-      }
-
-
-      const element =
-      dataForm.querySelector(
-        `[name="${name}"]`
-      );
-
-
-      const value =
-      element
-      ? element.value.trim()
-      : "";
-
-
-      if(
-        required &&
-        !value
-      ){
-
-        showToast(
-          `${label} is required.`
-        );
-
-        if(element){
-
-          element.focus();
-
-        }
-
-        validationFailed=true;
-
-        break;
-
-      }
-
-
-      data[name]=value;
-
-    }
-
-
-    if(validationFailed){
-
-      return;
-
-    }
-
-
-    /*
-      Disable button immediately.
-    */
-
-    saveButton.disabled=true;
-
-
-    saveButton.textContent =
-    editingId
-    ? "Updating..."
-    : "Saving...";
-
-
-    /*
-      Keep these values before closeModal()
-      resets them.
-    */
-
-    const saveType =
+    const typeAtStart =
     currentType;
 
-    const saveCollection =
+    const collectionAtStart =
     currentCollection;
 
-    const saveId =
+    const editingIdAtStart =
     editingId;
+
+
+    const data={};
 
 
     try{
 
-      console.log(
-        "FIRESTORE REQUEST START:",
-        {
-          collection:saveCollection,
-          editingId:saveId,
-          data:data
+      /*
+        Collect form data
+      */
+
+      formDefinitions[
+        typeAtStart
+      ]
+      .forEach(
+        ([name,label,inputType,required])=>{
+
+          if(
+            inputType ===
+            "checkbox"
+          ){
+
+            const checkbox =
+            dataForm.querySelector(
+              `[name="${name}"]`
+            );
+
+
+            data[name]=
+            checkbox
+            ? checkbox.checked
+            : false;
+
+
+            return;
+
+          }
+
+
+          const element =
+          dataForm.querySelector(
+            `[name="${name}"]`
+          );
+
+
+          const value =
+          element
+          ? element.value.trim()
+          : "";
+
+
+          if(
+            required &&
+            !value
+          ){
+
+            showToast(
+              `${label} is required.`
+            );
+
+
+            element?.focus();
+
+
+            throw new Error(
+              "Required field missing"
+            );
+
+          }
+
+
+          data[name]=
+          value;
+
         }
       );
 
 
-      /* =========================
-         UPDATE
-      ========================= */
-
-      if(saveId){
-
-        await withTimeout(
-
-          updateDoc(
-
-            doc(
-              db,
-              saveCollection,
-              saveId
-            ),
-
-            data
-
-          ),
-
-          12000
-
-        );
+      saveButton.disabled=
+      true;
 
 
-        console.log(
-          "DOCUMENT UPDATED:",
-          saveId
-        );
+      saveButton.textContent =
+      editingIdAtStart
+      ? "Updating..."
+      : "Saving...";
 
 
-        showToast(
-          "Updated successfully."
-        );
+      /*
+        ADD
+      */
 
-      }
-
-
-      /* =========================
-         ADD
-      ========================= */
-
-      else{
+      if(!editingIdAtStart){
 
         data.createdAt =
         serverTimestamp();
 
 
+        console.log(
+          "ADDING DOCUMENT:",
+          collectionAtStart,
+          data
+        );
+
+
         const result =
         await withTimeout(
-
           addDoc(
-
             collection(
               db,
-              saveCollection
+              collectionAtStart
             ),
-
             data
-
           ),
-
-          12000
-
+          15000
         );
 
 
@@ -2773,84 +2860,81 @@ dataForm.addEventListener(
 
 
       /*
-        Close modal only after successful
-        Firestore operation.
+        UPDATE
       */
+
+      else{
+
+        console.log(
+          "UPDATING DOCUMENT:",
+          collectionAtStart,
+          editingIdAtStart
+        );
+
+
+        await withTimeout(
+          updateDoc(
+            doc(
+              db,
+              collectionAtStart,
+              editingIdAtStart
+            ),
+            data
+          ),
+          15000
+        );
+
+
+        showToast(
+          "Updated successfully."
+        );
+
+      }
+
+
+      setFirebaseStatus(
+        "green",
+        "Firestore connected successfully."
+      );
+
 
       closeModal();
 
 
       /*
-        Reload the exact collection.
+        IMPORTANT:
+        Use saved collection name.
+        closeModal() clears currentCollection.
       */
 
       await loadCollection(
-        saveCollection
+        collectionAtStart
       );
 
-
-      /*
-        Refresh dashboard count.
-      */
-
-      if(
-        saveCollection ===
-        collections.updates
-      ){
-
-        await loadDashboardCollection(
-          collections.updates,
-          "countUpdates"
-        );
-
-      }
-
-
-      if(
-        saveCollection ===
-        collections.pyq
-      ){
-
-        await loadDashboardCollection(
-          collections.pyq,
-          "countPyq"
-        );
-
-      }
-
-
-      if(
-        saveCollection ===
-        collections.materials
-      ){
-
-        await loadDashboardCollection(
-          collections.materials,
-          "countMaterials"
-        );
-
-      }
-
-
-      if(
-        saveCollection ===
-        collections.magazine
-      ){
-
-        await loadDashboardCollection(
-          collections.magazine,
-          "countMagazine"
-        );
-
-      }
-
     }
+
 
     catch(error){
 
       console.error(
         "FIRESTORE SAVE ERROR:",
         error
+      );
+
+
+      if(
+        error.message ===
+        "Required field missing"
+      ){
+
+        return;
+
+      }
+
+
+      setFirebaseStatus(
+        "red",
+        friendlyError(error)
       );
 
 
@@ -2861,9 +2945,11 @@ dataForm.addEventListener(
 
     }
 
+
     finally{
 
-      saveButton.disabled=false;
+      saveButton.disabled=
+      false;
 
       saveButton.textContent=
       "Save";
@@ -2875,137 +2961,30 @@ dataForm.addEventListener(
 
 
 /* =====================================================
-   DASHBOARD COUNTS
+   LOAD ALL
 ===================================================== */
 
-async function loadDashboardCounts(){
+async function loadAll(){
 
-  const jobs=[
-
-    [
-      collections.updates,
-      "countUpdates"
-    ],
-
-    [
-      collections.pyq,
-      "countPyq"
-    ],
-
-    [
-      collections.materials,
-      "countMaterials"
-    ],
-
-    [
-      collections.magazine,
-      "countMagazine"
-    ]
-
-  ];
+  const names =
+  Object.values(
+    collections
+  );
 
 
-  let successful=0;
+  /*
+    Load independently so one collection
+    cannot block the entire admin panel.
+  */
 
+  await Promise.allSettled(
 
-  for(
-    const [
-      collectionName,
-      elementId
-    ]
-    of jobs
-  ){
+    names.map(
+      name =>
+      loadCollection(name)
+    )
 
-    const result =
-    await loadDashboardCollection(
-      collectionName,
-      elementId
-    );
-
-
-    if(result){
-
-      successful++;
-
-    }
-
-  }
-
-
-  if(successful>0){
-
-    setFirebaseStatus(
-      "online",
-      "Firestore connected"
-    );
-
-  }
-  else{
-
-    setFirebaseStatus(
-      "error",
-      "Firestore connection failed"
-    );
-
-  }
-
-}
-
-
-/* =====================================================
-   DASHBOARD SINGLE COLLECTION
-===================================================== */
-
-async function loadDashboardCollection(
-  collectionName,
-  elementId
-){
-
-  try{
-
-    const snapshot =
-    await withTimeout(
-
-      getDocs(
-        collection(
-          db,
-          collectionName
-        )
-      ),
-
-      12000
-
-    );
-
-
-    document
-    .getElementById(elementId)
-    .textContent =
-    snapshot.size;
-
-
-    return true;
-
-  }
-
-  catch(error){
-
-    console.error(
-      "DASHBOARD LOAD ERROR:",
-      collectionName,
-      error
-    );
-
-
-    document
-    .getElementById(elementId)
-    .textContent =
-    "—";
-
-
-    return false;
-
-  }
+  );
 
 }
 
@@ -3018,67 +2997,17 @@ async function loadCollection(
   collectionName
 ){
 
-  const type =
-  Object.keys(collections)
-  .find(
-    key =>
-    collections[key] ===
-    collectionName
-  );
-
-
-  const target =
-  type
-  ? document.getElementById(
-      type+"Table"
-    )
-  : null;
-
-
-  if(target){
-
-    target.innerHTML=`
-
-      <div class="empty">
-
-        <div
-          class="spinner"
-          style="
-            width:28px;
-            height:28px;
-            margin:0 auto 15px
-          "
-        ></div>
-
-        Loading...
-
-      </div>
-
-    `;
-
-  }
-
-
   try{
-
-    console.log(
-      "LOADING COLLECTION:",
-      collectionName
-    );
-
 
     const snapshot =
     await withTimeout(
-
       getDocs(
         collection(
           db,
           collectionName
         )
       ),
-
-      12000
-
+      15000
     );
 
 
@@ -3100,10 +3029,6 @@ async function loadCollection(
     );
 
 
-    recordsCache[collectionName]=
-    records;
-
-
     renderCollection(
       collectionName,
       records
@@ -3117,14 +3042,15 @@ async function loadCollection(
 
 
     setFirebaseStatus(
-      "online",
-      "Firestore connected"
+      "green",
+      "Firestore connected successfully."
     );
 
 
-    return true;
+    return records;
 
   }
+
 
   catch(error){
 
@@ -3133,6 +3059,30 @@ async function loadCollection(
       collectionName,
       error
     );
+
+
+    /*
+      Don't show 10 different toasts
+      during initial loading.
+    */
+
+    const targetType =
+    Object.keys(
+      collections
+    )
+    .find(
+      key =>
+      collections[key] ===
+      collectionName
+    );
+
+
+    const target =
+    targetType
+    ? document.getElementById(
+        targetType+"Table"
+      )
+    : null;
 
 
     if(target){
@@ -3145,12 +3095,10 @@ async function loadCollection(
 
           <br><br>
 
-          <span
-            style="
-              color:#ff7189;
-              font-size:12px
-            "
-          >
+          <span style="
+            color:#ff7189;
+            font-size:12px;
+          ">
             ${escapeHTML(
               friendlyError(error)
             )}
@@ -3163,21 +3111,13 @@ async function loadCollection(
     }
 
 
-    showToast(
-      "Could not load " +
-      collectionName +
-      ": " +
+    setFirebaseStatus(
+      "red",
       friendlyError(error)
     );
 
 
-    setFirebaseStatus(
-      "error",
-      "Firestore error"
-    );
-
-
-    return false;
+    return [];
 
   }
 
@@ -3185,7 +3125,7 @@ async function loadCollection(
 
 
 /* =====================================================
-   RENDER COLLECTION
+   RENDER
 ===================================================== */
 
 function renderCollection(
@@ -3194,7 +3134,9 @@ function renderCollection(
 ){
 
   const type =
-  Object.keys(collections)
+  Object.keys(
+    collections
+  )
   .find(
     key =>
     collections[key] ===
@@ -3223,17 +3165,6 @@ function renderCollection(
       <div class="empty">
 
         No records found.
-
-        <br><br>
-
-        <span
-          style="
-            font-size:12px;
-            color:#555
-          "
-        >
-          Click the Add button above to create one.
-        </span>
 
       </div>
 
@@ -3283,15 +3214,15 @@ function renderCollection(
 
   html+=`
 
-        <th>
-          Actions
-        </th>
+            <th>
+              Actions
+            </th>
 
-      </tr>
+          </tr>
 
-    </thead>
+        </thead>
 
-    <tbody>
+        <tbody>
 
   `;
 
@@ -3299,21 +3230,8 @@ function renderCollection(
   records.forEach(
     record=>{
 
-      /*
-        Cache record.
-      */
-
-      const cacheKey =
-      `${type}_${record.id}`;
-
-      recordsCache[cacheKey]=
-      record;
-
-
       html+=`
-
         <tr>
-
       `;
 
 
@@ -3337,44 +3255,11 @@ function renderCollection(
           }
 
 
-          /*
-            Firestore Timestamp handling.
-          */
-
-          if(
-            value &&
-            typeof value ===
-            "object" &&
-            value.seconds
-          ){
-
-            try{
-
-              value =
-              new Date(
-                value.seconds * 1000
-              ).toLocaleDateString();
-
-            }
-
-            catch(e){
-
-              value =
-              String(value);
-
-            }
-
-          }
-
-
           value =
           String(value);
 
 
-          if(
-            value.length >
-            65
-          ){
+          if(value.length>65){
 
             value =
             value.slice(0,65) +
@@ -3395,6 +3280,12 @@ function renderCollection(
       );
 
 
+      const safeData =
+      encodeURIComponent(
+        JSON.stringify(record)
+      );
+
+
       html+=`
 
         <td>
@@ -3405,6 +3296,7 @@ function renderCollection(
               class="btn btn-small edit-btn"
               data-type="${type}"
               data-id="${escapeAttr(record.id)}"
+              data-data="${safeData}"
               type="button"
             >
               Edit
@@ -3413,7 +3305,7 @@ function renderCollection(
 
             <button
               class="btn btn-small btn-danger delete-btn"
-              data-collection="${collectionName}"
+              data-collection="${escapeAttr(collectionName)}"
               data-id="${escapeAttr(record.id)}"
               type="button"
             >
@@ -3428,9 +3320,7 @@ function renderCollection(
 
 
       html+=`
-
         </tr>
-
       `;
 
     }
@@ -3439,7 +3329,7 @@ function renderCollection(
 
   html+=`
 
-      </tbody>
+        </tbody>
 
       </table>
 
@@ -3448,81 +3338,89 @@ function renderCollection(
   `;
 
 
-  target.innerHTML =
+  target.innerHTML=
   html;
 
 
-  /* =========================
-     EDIT
-  ========================= */
+  /*
+    EDIT
+  */
 
   target
-  .querySelectorAll(".edit-btn")
-  .forEach(button=>{
+  .querySelectorAll(
+    ".edit-btn"
+  )
+  .forEach(
+    button=>{
 
-    button.addEventListener(
-      "click",
-      ()=>{
+      button.addEventListener(
+        "click",
+        ()=>{
 
-        const key =
-        `${button.dataset.type}_${button.dataset.id}`;
+          try{
+
+            const data =
+            JSON.parse(
+              decodeURIComponent(
+                button.dataset.data
+              )
+            );
 
 
-        const data =
-        recordsCache[key];
+            openForm(
+              button.dataset.type,
+              button.dataset.id,
+              data
+            );
+
+          }
+
+          catch(error){
+
+            console.error(
+              "EDIT DATA ERROR:",
+              error
+            );
 
 
-        if(!data){
+            showToast(
+              "Could not open this record."
+            );
 
-          showToast(
-            "Record could not be opened."
-          );
-
-          return;
+          }
 
         }
+      );
+
+    }
+  );
 
 
-        openForm(
-
-          button.dataset.type,
-
-          button.dataset.id,
-
-          data
-
-        );
-
-      }
-    );
-
-  });
-
-
-  /* =========================
-     DELETE
-  ========================= */
+  /*
+    DELETE
+  */
 
   target
-  .querySelectorAll(".delete-btn")
-  .forEach(button=>{
+  .querySelectorAll(
+    ".delete-btn"
+  )
+  .forEach(
+    button=>{
 
-    button.addEventListener(
-      "click",
-      async()=>{
+      button.addEventListener(
+        "click",
+        async()=>{
 
-        await deleteRecord(
+          await deleteRecord(
+            button.dataset.collection,
+            button.dataset.id
+          );
 
-          button.dataset.collection,
+        }
+      );
 
-          button.dataset.id
-
-        );
-
-      }
-    );
-
-  });
+    }
+  );
 
 }
 
@@ -3548,25 +3446,15 @@ async function deleteRecord(
 
   try{
 
-    showToast(
-      "Deleting..."
-    );
-
-
     await withTimeout(
-
       deleteDoc(
-
         doc(
           db,
           collectionName,
           id
         )
-
       ),
-
-      12000
-
+      15000
     );
 
 
@@ -3579,63 +3467,8 @@ async function deleteRecord(
       collectionName
     );
 
-
-    /*
-      Refresh dashboard count.
-    */
-
-    if(
-      collectionName ===
-      collections.updates
-    ){
-
-      await loadDashboardCollection(
-        collections.updates,
-        "countUpdates"
-      );
-
-    }
-
-
-    if(
-      collectionName ===
-      collections.pyq
-    ){
-
-      await loadDashboardCollection(
-        collections.pyq,
-        "countPyq"
-      );
-
-    }
-
-
-    if(
-      collectionName ===
-      collections.materials
-    ){
-
-      await loadDashboardCollection(
-        collections.materials,
-        "countMaterials"
-      );
-
-    }
-
-
-    if(
-      collectionName ===
-      collections.magazine
-    ){
-
-      await loadDashboardCollection(
-        collections.magazine,
-        "countMagazine"
-      );
-
-    }
-
   }
+
 
   catch(error){
 
@@ -3727,18 +3560,16 @@ function updateCounts(
 
 
 /* =====================================================
-   PRETTY TEXT
+   PRETTY
 ===================================================== */
 
 function pretty(text){
 
   return text
-
     .replace(
       /([A-Z])/g,
       " $1"
     )
-
     .replace(
       /^./,
       char =>
@@ -3839,7 +3670,7 @@ function showToast(
 
 
 /* =====================================================
-   FRIENDLY ERROR
+   FRIENDLY FIREBASE ERROR
 ===================================================== */
 
 function friendlyError(
@@ -3881,18 +3712,20 @@ function friendlyError(
     "Firestore is not ready. Check Firebase Console.",
 
     "unavailable":
-    "Firebase is temporarily unavailable.",
+    "Firestore is temporarily unavailable.",
 
     "not-found":
     "Firestore document was not found.",
 
-    "firestore/timeout":
-    "Firestore request timed out. Check Firestore Database, Rules and internet connection."
+    "firestore-timeout":
+    "Firestore connection timeout. Check Firestore Database, Rules and network."
 
   };
 
 
-  if(errors[code]){
+  if(
+    errors[code]
+  ){
 
     return errors[code];
 
@@ -3902,46 +3735,31 @@ function friendlyError(
   if(
     message &&
     message.toLowerCase()
-    .includes("permission")
+    .includes("timeout")
   ){
 
-    return(
-      "Permission denied. Check Firestore Rules."
-    );
+    return "Firestore connection timeout. Check Firestore Database, Rules and network.";
 
   }
 
 
   if(
-    message &&
-    message.toLowerCase()
-    .includes("network")
+    message
   ){
-
-    return(
-      "Network error. Check your internet connection."
-    );
-
-  }
-
-
-  if(message){
 
     return message;
 
   }
 
 
-  return(
-    code ||
-    "Something went wrong."
-  );
+  return code ||
+  "Something went wrong.";
 
 }
 
 
 /* =====================================================
-   OUTSIDE MODAL CLICK
+   MODAL OUTSIDE CLICK
 ===================================================== */
 
 modal.addEventListener(
@@ -3970,11 +3788,8 @@ document.addEventListener(
   event=>{
 
     if(
-      event.key ===
-      "Escape" &&
-      modal.classList.contains(
-        "show"
-      )
+      event.key === "Escape" &&
+      modal.classList.contains("show")
     ){
 
       closeModal();
