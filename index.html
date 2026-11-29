@@ -23,7 +23,9 @@
   --border:rgba(255,255,255,.08);
 }
 
-html{scroll-behavior:smooth}
+html{
+  scroll-behavior:smooth;
+}
 
 body{
   font-family:Inter,Arial,sans-serif;
@@ -35,7 +37,10 @@ body{
   min-height:100vh;
 }
 
-button,input,textarea,select{
+button,
+input,
+textarea,
+select{
   font:inherit;
 }
 
@@ -43,7 +48,9 @@ button{
   cursor:pointer;
 }
 
-/* LOADING */
+/* =========================
+   LOADING
+========================= */
 
 .loading{
   position:fixed;
@@ -67,10 +74,14 @@ button{
 }
 
 @keyframes spin{
-  to{transform:rotate(360deg)}
+  to{
+    transform:rotate(360deg);
+  }
 }
 
-/* LOGIN */
+/* =========================
+   LOGIN
+========================= */
 
 #loginPage{
   min-height:100vh;
@@ -113,7 +124,9 @@ button{
   margin-bottom:28px;
 }
 
-/* FORM */
+/* =========================
+   FORM
+========================= */
 
 .field{
   margin-bottom:15px;
@@ -160,7 +173,9 @@ input[type="checkbox"]{
   accent-color:var(--red);
 }
 
-/* BUTTON */
+/* =========================
+   BUTTON
+========================= */
 
 .btn{
   border:0;
@@ -200,7 +215,9 @@ input[type="checkbox"]{
   transform:none;
 }
 
-/* APP */
+/* =========================
+   APP
+========================= */
 
 #app{
   display:none;
@@ -251,7 +268,9 @@ input[type="checkbox"]{
   margin-top:3px;
 }
 
-/* SIDEBAR */
+/* =========================
+   SIDEBAR
+========================= */
 
 .sidebar{
   position:fixed;
@@ -295,7 +314,9 @@ input[type="checkbox"]{
   border-left:2px solid var(--red);
 }
 
-/* MAIN */
+/* =========================
+   MAIN
+========================= */
 
 .main{
   margin-left:245px;
@@ -328,7 +349,9 @@ input[type="checkbox"]{
   margin-top:6px;
 }
 
-/* STATS */
+/* =========================
+   STATS
+========================= */
 
 .stats{
   display:grid;
@@ -355,7 +378,9 @@ input[type="checkbox"]{
   margin-top:8px;
 }
 
-/* PANEL */
+/* =========================
+   PANEL
+========================= */
 
 .panel{
   padding:22px;
@@ -369,7 +394,9 @@ input[type="checkbox"]{
   margin-bottom:15px;
 }
 
-/* FORM GRID */
+/* =========================
+   FORM GRID
+========================= */
 
 .form-grid{
   display:grid;
@@ -381,7 +408,9 @@ input[type="checkbox"]{
   grid-column:1/-1;
 }
 
-/* TABLE */
+/* =========================
+   TABLE
+========================= */
 
 .table-wrap{
   overflow-x:auto;
@@ -393,7 +422,8 @@ table{
   border-collapse:collapse;
 }
 
-th,td{
+th,
+td{
   padding:13px 11px;
   text-align:left;
   border-bottom:1px solid rgba(255,255,255,.06);
@@ -422,7 +452,9 @@ td{
   color:#666;
 }
 
-/* MODAL */
+/* =========================
+   MODAL
+========================= */
 
 .modal{
   position:fixed;
@@ -467,14 +499,16 @@ td{
   font-size:20px;
 }
 
-/* TOAST */
+/* =========================
+   TOAST
+========================= */
 
 .toast{
   position:fixed;
   right:20px;
   bottom:20px;
   z-index:300;
-  max-width:380px;
+  max-width:420px;
   padding:14px 17px;
   border-radius:12px;
   background:#151519;
@@ -483,6 +517,7 @@ td{
   transform:translateY(120px);
   opacity:0;
   transition:.3s;
+  line-height:1.5;
 }
 
 .toast.show{
@@ -490,7 +525,32 @@ td{
   opacity:1;
 }
 
-/* RESPONSIVE */
+/* =========================
+   STATUS
+========================= */
+
+.status-dot{
+  display:inline-block;
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#555;
+  margin-right:7px;
+}
+
+.status-dot.online{
+  background:#27d17f;
+  box-shadow:0 0 12px rgba(39,209,127,.5);
+}
+
+.status-dot.error{
+  background:#ff1744;
+  box-shadow:0 0 12px rgba(255,23,68,.5);
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
 
 @media(max-width:850px){
 
@@ -578,49 +638,76 @@ td{
 
 <body>
 
-<!-- LOADING -->
+<!-- =========================
+     LOADING
+========================= -->
 
 <div id="loading" class="loading">
+
   <div class="spinner"></div>
+
   <div style="color:#777;font-size:13px">
     Connecting to Firebase...
   </div>
+
 </div>
 
 
-<!-- LOGIN -->
+<!-- =========================
+     LOGIN
+========================= -->
 
 <section id="loginPage">
 
   <div class="login-card">
 
-    <div class="login-logo">SFI</div>
+    <div class="login-logo">
+      SFI
+    </div>
 
-    <h1>Admin Portal</h1>
+    <h1>
+      Admin Portal
+    </h1>
 
-    <p>SFI GASCT Digital Control Center</p>
+    <p>
+      SFI GASCT Digital Control Center
+    </p>
 
     <form id="loginForm">
 
       <div class="field">
-        <label>ADMIN EMAIL</label>
+
+        <label>
+          ADMIN EMAIL
+        </label>
+
         <input
           id="email"
           type="email"
           placeholder="Enter admin email"
+          autocomplete="username"
           required
         >
+
       </div>
 
+
       <div class="field">
-        <label>PASSWORD</label>
+
+        <label>
+          PASSWORD
+        </label>
+
         <input
           id="password"
           type="password"
           placeholder="Enter password"
+          autocomplete="current-password"
           required
         >
+
       </div>
+
 
       <button
         id="loginButton"
@@ -638,7 +725,9 @@ td{
 </section>
 
 
-<!-- ADMIN APP -->
+<!-- =========================
+     ADMIN APP
+========================= -->
 
 <div id="app">
 
@@ -646,16 +735,24 @@ td{
 
   <div class="brand">
 
-    <div class="brand-mark">SFI</div>
+    <div class="brand-mark">
+      SFI
+    </div>
 
     <div>
-      <span class="brand-title">SFI GASCT</span>
+
+      <span class="brand-title">
+        SFI GASCT
+      </span>
+
       <span class="brand-sub">
         ADMIN CONTROL CENTER
       </span>
+
     </div>
 
   </div>
+
 
   <button
     class="btn btn-small"
@@ -668,88 +765,156 @@ td{
 </header>
 
 
-<!-- SIDEBAR -->
+<!-- =========================
+     SIDEBAR
+========================= -->
 
 <aside class="sidebar">
 
-  <div class="nav-title">Overview</div>
+  <div class="nav-title">
+    Overview
+  </div>
 
-  <button class="nav-btn active" data-page="dashboard">
+  <button
+    class="nav-btn active"
+    data-page="dashboard"
+    type="button"
+  >
     Dashboard
   </button>
 
 
-  <div class="nav-title">Students</div>
+  <div class="nav-title">
+    Students
+  </div>
 
-  <button class="nav-btn" data-page="updates">
+  <button
+    class="nav-btn"
+    data-page="updates"
+    type="button"
+  >
     College Updates
   </button>
 
-  <button class="nav-btn" data-page="calendar">
+  <button
+    class="nav-btn"
+    data-page="calendar"
+    type="button"
+  >
     Academic Calendar
   </button>
 
-  <button class="nav-btn" data-page="pyq">
+  <button
+    class="nav-btn"
+    data-page="pyq"
+    type="button"
+  >
     Previous Year Questions
   </button>
 
-  <button class="nav-btn" data-page="materials">
+  <button
+    class="nav-btn"
+    data-page="materials"
+    type="button"
+  >
     Study Materials
   </button>
 
-  <button class="nav-btn" data-page="notices">
+  <button
+    class="nav-btn"
+    data-page="notices"
+    type="button"
+  >
     Important Notices
   </button>
 
-  <button class="nav-btn" data-page="dwd">
+  <button
+    class="nav-btn"
+    data-page="dwd"
+    type="button"
+  >
     DWD
   </button>
 
 
-  <div class="nav-title">SFI Unit</div>
+  <div class="nav-title">
+    SFI Unit
+  </div>
 
-  <button class="nav-btn" data-page="about">
+  <button
+    class="nav-btn"
+    data-page="about"
+    type="button"
+  >
     About Unit
   </button>
 
-  <button class="nav-btn" data-page="members">
+  <button
+    class="nav-btn"
+    data-page="members"
+    type="button"
+  >
     Unit Members
   </button>
 
-  <button class="nav-btn" data-page="activities">
+  <button
+    class="nav-btn"
+    data-page="activities"
+    type="button"
+  >
     Activities
   </button>
 
-  <button class="nav-btn" data-page="gallery">
+  <button
+    class="nav-btn"
+    data-page="gallery"
+    type="button"
+  >
     Gallery
   </button>
 
 
-  <div class="nav-title">Magazine</div>
+  <div class="nav-title">
+    Magazine
+  </div>
 
-  <button class="nav-btn" data-page="magazine">
+  <button
+    class="nav-btn"
+    data-page="magazine"
+    type="button"
+  >
     Magazine Editions
   </button>
 
 </aside>
 
 
-<!-- MAIN -->
+<!-- =========================
+     MAIN
+========================= -->
 
 <main class="main">
 
 
 <!-- DASHBOARD -->
 
-<section id="dashboard" class="page active">
+<section
+  id="dashboard"
+  class="page active"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Dashboard</h1>
+
+      <h1>
+        Dashboard
+      </h1>
+
       <p>
         Manage the SFI GASCT digital ecosystem.
       </p>
+
     </div>
 
   </div>
@@ -758,23 +923,54 @@ td{
   <div class="stats">
 
     <div class="stat">
-      <span>COLLEGE UPDATES</span>
-      <strong id="countUpdates">0</strong>
+
+      <span>
+        COLLEGE UPDATES
+      </span>
+
+      <strong id="countUpdates">
+        0
+      </strong>
+
     </div>
 
-    <div class="stat">
-      <span>PYQ PAPERS</span>
-      <strong id="countPyq">0</strong>
-    </div>
 
     <div class="stat">
-      <span>STUDY MATERIALS</span>
-      <strong id="countMaterials">0</strong>
+
+      <span>
+        PYQ PAPERS
+      </span>
+
+      <strong id="countPyq">
+        0
+      </strong>
+
     </div>
 
+
     <div class="stat">
-      <span>MAGAZINES</span>
-      <strong id="countMagazine">0</strong>
+
+      <span>
+        STUDY MATERIALS
+      </span>
+
+      <strong id="countMaterials">
+        0
+      </strong>
+
+    </div>
+
+
+    <div class="stat">
+
+      <span>
+        MAGAZINES
+      </span>
+
+      <strong id="countMagazine">
+        0
+      </strong>
+
     </div>
 
   </div>
@@ -782,13 +978,37 @@ td{
 
   <div class="panel">
 
-    <h3>Firebase Status</h3>
+    <h3>
+      Firebase Status
+    </h3>
 
     <p style="color:#777;font-size:13px">
+
+      <span
+        id="firebaseDot"
+        class="status-dot"
+      ></span>
+
+      <span id="firebaseStatus">
+        Checking connection...
+      </span>
+
+    </p>
+
+    <p
+      style="
+        color:#777;
+        font-size:13px;
+        margin-top:10px
+      "
+    >
+
       Connected Project:
+
       <strong style="color:#fff">
         sfi-gasct
       </strong>
+
     </p>
 
   </div>
@@ -798,13 +1018,23 @@ td{
 
 <!-- UPDATES -->
 
-<section id="updates" class="page">
+<section
+  id="updates"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>College Updates</h1>
-      <p>Manage campus announcements.</p>
+
+      <h1>
+        College Updates
+      </h1>
+
+      <p>
+        Manage campus announcements.
+      </p>
+
     </div>
 
     <button
@@ -818,7 +1048,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="updatesTable"></div>
+
   </div>
 
 </section>
@@ -826,13 +1058,23 @@ td{
 
 <!-- CALENDAR -->
 
-<section id="calendar" class="page">
+<section
+  id="calendar"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Academic Calendar</h1>
-      <p>Manage academic events and dates.</p>
+
+      <h1>
+        Academic Calendar
+      </h1>
+
+      <p>
+        Manage academic events and dates.
+      </p>
+
     </div>
 
     <button
@@ -846,7 +1088,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="calendarTable"></div>
+
   </div>
 
 </section>
@@ -854,13 +1098,23 @@ td{
 
 <!-- PYQ -->
 
-<section id="pyq" class="page">
+<section
+  id="pyq"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Previous Year Questions</h1>
-      <p>Department and semester-wise PYQ management.</p>
+
+      <h1>
+        Previous Year Questions
+      </h1>
+
+      <p>
+        Department and semester-wise PYQ management.
+      </p>
+
     </div>
 
     <button
@@ -874,7 +1128,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="pyqTable"></div>
+
   </div>
 
 </section>
@@ -882,13 +1138,23 @@ td{
 
 <!-- MATERIALS -->
 
-<section id="materials" class="page">
+<section
+  id="materials"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Study Materials</h1>
-      <p>Manage study materials.</p>
+
+      <h1>
+        Study Materials
+      </h1>
+
+      <p>
+        Manage study materials.
+      </p>
+
     </div>
 
     <button
@@ -902,7 +1168,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="materialsTable"></div>
+
   </div>
 
 </section>
@@ -910,13 +1178,23 @@ td{
 
 <!-- NOTICES -->
 
-<section id="notices" class="page">
+<section
+  id="notices"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Important Notices</h1>
-      <p>Manage important announcements.</p>
+
+      <h1>
+        Important Notices
+      </h1>
+
+      <p>
+        Manage important announcements.
+      </p>
+
     </div>
 
     <button
@@ -930,7 +1208,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="noticesTable"></div>
+
   </div>
 
 </section>
@@ -938,13 +1218,23 @@ td{
 
 <!-- DWD -->
 
-<section id="dwd" class="page">
+<section
+  id="dwd"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>DWD</h1>
-      <p>Manage downloadable resources.</p>
+
+      <h1>
+        DWD
+      </h1>
+
+      <p>
+        Manage downloadable resources.
+      </p>
+
     </div>
 
     <button
@@ -958,7 +1248,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="dwdTable"></div>
+
   </div>
 
 </section>
@@ -966,13 +1258,23 @@ td{
 
 <!-- ABOUT -->
 
-<section id="about" class="page">
+<section
+  id="about"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>About SFI Unit</h1>
-      <p>Manage unit introduction.</p>
+
+      <h1>
+        About SFI Unit
+      </h1>
+
+      <p>
+        Manage unit introduction.
+      </p>
+
     </div>
 
     <button
@@ -986,7 +1288,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="aboutTable"></div>
+
   </div>
 
 </section>
@@ -994,13 +1298,23 @@ td{
 
 <!-- MEMBERS -->
 
-<section id="members" class="page">
+<section
+  id="members"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Unit Members</h1>
-      <p>Manage SFI GASCT unit members.</p>
+
+      <h1>
+        Unit Members
+      </h1>
+
+      <p>
+        Manage SFI GASCT unit members.
+      </p>
+
     </div>
 
     <button
@@ -1014,7 +1328,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="membersTable"></div>
+
   </div>
 
 </section>
@@ -1022,13 +1338,23 @@ td{
 
 <!-- ACTIVITIES -->
 
-<section id="activities" class="page">
+<section
+  id="activities"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Activities</h1>
-      <p>Manage SFI unit activities.</p>
+
+      <h1>
+        Activities
+      </h1>
+
+      <p>
+        Manage SFI unit activities.
+      </p>
+
     </div>
 
     <button
@@ -1042,7 +1368,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="activitiesTable"></div>
+
   </div>
 
 </section>
@@ -1050,13 +1378,23 @@ td{
 
 <!-- GALLERY -->
 
-<section id="gallery" class="page">
+<section
+  id="gallery"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Gallery</h1>
-      <p>Manage gallery images using image URLs.</p>
+
+      <h1>
+        Gallery
+      </h1>
+
+      <p>
+        Manage gallery images using image URLs.
+      </p>
+
     </div>
 
     <button
@@ -1070,7 +1408,9 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="galleryTable"></div>
+
   </div>
 
 </section>
@@ -1078,13 +1418,23 @@ td{
 
 <!-- MAGAZINE -->
 
-<section id="magazine" class="page">
+<section
+  id="magazine"
+  class="page"
+>
 
   <div class="page-head">
 
     <div>
-      <h1>Magazine Editions</h1>
-      <p>Manage magazine covers and digital copies.</p>
+
+      <h1>
+        Magazine Editions
+      </h1>
+
+      <p>
+        Manage magazine covers and digital copies.
+      </p>
+
     </div>
 
     <button
@@ -1098,19 +1448,27 @@ td{
   </div>
 
   <div class="panel">
+
     <div id="magazineTable"></div>
+
   </div>
 
 </section>
 
 
 </main>
+
 </div>
 
 
-<!-- FORM MODAL -->
+<!-- =========================
+     FORM MODAL
+========================= -->
 
-<div id="modal" class="modal">
+<div
+  id="modal"
+  class="modal"
+>
 
   <div class="modal-box">
 
@@ -1131,12 +1489,16 @@ td{
     </div>
 
 
-    <form id="dataForm" novalidate>
+    <form
+      id="dataForm"
+      novalidate
+    >
 
       <div
         id="formFields"
         class="form-grid"
       ></div>
+
 
       <div
         style="
@@ -1153,6 +1515,7 @@ td{
         >
           Save
         </button>
+
 
         <button
           type="button"
@@ -1171,17 +1534,25 @@ td{
 </div>
 
 
-<div id="toast" class="toast"></div>
+<!-- TOAST -->
+
+<div
+  id="toast"
+  class="toast"
+></div>
 
 
 <script type="module">
 
 /* =====================================================
-   FIREBASE
+   FIREBASE IMPORTS
 ===================================================== */
 
-import { initializeApp }
+import {
+  initializeApp
+}
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
 
 import {
   getAuth,
@@ -1190,6 +1561,7 @@ import {
   signOut
 }
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
 
 import {
   getFirestore,
@@ -1203,6 +1575,10 @@ import {
 }
 from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 
+
+/* =====================================================
+   FIREBASE CONFIG
+===================================================== */
 
 const firebaseConfig = {
 
@@ -1227,11 +1603,18 @@ const firebaseConfig = {
 };
 
 
-const app = initializeApp(firebaseConfig);
+/* =====================================================
+   INITIALIZE
+===================================================== */
 
-const auth = getAuth(app);
+const firebaseApp =
+initializeApp(firebaseConfig);
 
-const db = getFirestore(app);
+const auth =
+getAuth(firebaseApp);
+
+const db =
+getFirestore(firebaseApp);
 
 
 /* =====================================================
@@ -1241,15 +1624,23 @@ const db = getFirestore(app);
 const collections = {
 
   updates:"college_updates",
+
   calendar:"academic_calendar",
+
   pyq:"pyq",
+
   materials:"study_materials",
+
   notices:"important_notices",
+
   dwd:"dwd",
 
   about:"sfi_unit_about",
+
   members:"sfi_unit_members",
+
   activities:"sfi_unit_activities",
+
   gallery:"sfi_unit_gallery",
 
   magazine:"magazine_editions"
@@ -1263,95 +1654,99 @@ const collections = {
 
 const formDefinitions = {
 
-updates:[
-  ["title","Title","text",true],
-  ["description","Description","textarea",true],
-  ["date","Date","date",true],
-  ["imageURL","Image URL","url",false],
-  ["pdfURL","PDF / Link URL","url",false]
-],
+  updates:[
+    ["title","Title","text",true],
+    ["description","Description","textarea",true],
+    ["date","Date","date",true],
+    ["imageURL","Image URL","url",false],
+    ["pdfURL","PDF / Link URL","url",false]
+  ],
 
-calendar:[
-  ["academicYear","Academic Year","text",true],
-  ["event","Event","text",true],
-  ["date","Date","date",true],
-  ["description","Description","textarea",false],
-  ["pdfURL","PDF URL","url",false]
-],
+  calendar:[
+    ["academicYear","Academic Year","text",true],
+    ["event","Event","text",true],
+    ["date","Date","date",true],
+    ["description","Description","textarea",false],
+    ["pdfURL","PDF URL","url",false]
+  ],
 
-pyq:[
-  ["department","Department","department",true],
-  ["semester","Semester","semester",true],
-  ["subject","Subject","text",true],
-  ["year","Year","number",true],
-  ["pdfURL","Question Paper URL","url",true]
-],
+  pyq:[
+    ["department","Department","department",true],
+    ["semester","Semester","semester",true],
+    ["subject","Subject","text",true],
+    ["year","Year","number",true],
+    ["pdfURL","Question Paper URL","url",true]
+  ],
 
-materials:[
-  ["department","Department","department",true],
-  ["semester","Semester","semester",true],
-  ["subject","Subject","text",true],
-  ["title","Title","text",true],
-  ["description","Description","textarea",false],
-  ["fileURL","Material URL","url",true]
-],
+  materials:[
+    ["department","Department","department",true],
+    ["semester","Semester","semester",true],
+    ["subject","Subject","text",true],
+    ["title","Title","text",true],
+    ["description","Description","textarea",false],
+    ["fileURL","Material URL","url",true]
+  ],
 
-notices:[
-  ["title","Title","text",true],
-  ["content","Notice Content","textarea",true],
-  ["date","Date","date",true],
-  ["pdfURL","PDF / Link URL","url",false],
-  ["pinned","Pinned / Important","checkbox",false]
-],
+  notices:[
+    ["title","Title","text",true],
+    ["content","Notice Content","textarea",true],
+    ["date","Date","date",true],
+    ["pdfURL","PDF / Link URL","url",false],
+    ["pinned","Pinned / Important","checkbox",false]
+  ],
 
-dwd:[
-  ["name","File Name","text",true],
-  ["category","Category","text",true],
-  ["description","Description","textarea",false],
-  ["fileURL","Download URL","url",true],
-  ["date","Date","date",true]
-],
+  dwd:[
+    ["name","File Name","text",true],
+    ["category","Category","text",true],
+    ["description","Description","textarea",false],
+    ["fileURL","Download URL","url",true],
+    ["date","Date","date",true]
+  ],
 
-about:[
-  ["title","Title","text",true],
-  ["content","About Content","textarea",true]
-],
+  about:[
+    ["title","Title","text",true],
+    ["content","About Content","textarea",true]
+  ],
 
-members:[
-  ["name","Member Name","text",true],
-  ["position","Position","text",true],
-  ["course","Course / Department","text",false],
-  ["imageURL","Image URL","url",false],
-  ["order","Display Order","number",false]
-],
+  members:[
+    ["name","Member Name","text",true],
+    ["position","Position","text",true],
+    ["course","Course / Department","text",false],
+    ["imageURL","Image URL","url",false],
+    ["order","Display Order","number",false]
+  ],
 
-activities:[
-  ["title","Activity Title","text",true],
-  ["description","Description","textarea",true],
-  ["date","Date","date",true],
-  ["imageURL","Image URL","url",false],
-  ["linkURL","More Info URL","url",false]
-],
+  activities:[
+    ["title","Activity Title","text",true],
+    ["description","Description","textarea",true],
+    ["date","Date","date",true],
+    ["imageURL","Image URL","url",false],
+    ["linkURL","More Info URL","url",false]
+  ],
 
-gallery:[
-  ["title","Title","text",true],
-  ["imageURL","Image URL","url",true],
-  ["caption","Caption","text",false],
-  ["date","Date","date",false]
-],
+  gallery:[
+    ["title","Title","text",true],
+    ["imageURL","Image URL","url",true],
+    ["caption","Caption","text",false],
+    ["date","Date","date",false]
+  ],
 
-magazine:[
-  ["title","Magazine Title","text",true],
-  ["year","Year","number",true],
-  ["volume","Volume","text",false],
-  ["description","Description","textarea",false],
-  ["coverURL","Cover Image URL","url",true],
-  ["pdfURL","Digital Copy PDF URL","url",true],
-  ["featured","Featured Issue","checkbox",false]
-]
+  magazine:[
+    ["title","Magazine Title","text",true],
+    ["year","Year","number",true],
+    ["volume","Volume","text",false],
+    ["description","Description","textarea",false],
+    ["coverURL","Cover Image URL","url",true],
+    ["pdfURL","Digital Copy PDF URL","url",true],
+    ["featured","Featured Issue","checkbox",false]
+  ]
 
 };
 
+
+/* =====================================================
+   STATE
+===================================================== */
 
 let currentType = null;
 
@@ -1359,7 +1754,14 @@ let currentCollection = null;
 
 let editingId = null;
 
-let editingData = {};
+
+/*
+   Records are stored here for Edit buttons.
+   This avoids putting large JSON objects inside
+   HTML data attributes.
+*/
+
+const recordsCache = {};
 
 
 /* =====================================================
@@ -1393,6 +1795,89 @@ document.getElementById("modalTitle");
 const saveButton =
 document.getElementById("saveButton");
 
+const firebaseDot =
+document.getElementById("firebaseDot");
+
+const firebaseStatus =
+document.getElementById("firebaseStatus");
+
+
+/* =====================================================
+   FIRESTORE TIMEOUT
+===================================================== */
+
+function withTimeout(
+  promise,
+  milliseconds = 12000
+){
+
+  return Promise.race([
+
+    promise,
+
+    new Promise(
+      (_,reject)=>{
+
+        setTimeout(
+          ()=>{
+
+            const error =
+            new Error(
+              "Firestore request timed out after 12 seconds. Check Firestore, Rules and internet connection."
+            );
+
+            error.code =
+            "firestore/timeout";
+
+            reject(error);
+
+          },
+          milliseconds
+        );
+
+      }
+    )
+
+  ]);
+
+}
+
+
+/* =====================================================
+   FIREBASE STATUS
+===================================================== */
+
+function setFirebaseStatus(
+  type,
+  text
+){
+
+  firebaseStatus.textContent =
+  text;
+
+  firebaseDot.classList.remove(
+    "online",
+    "error"
+  );
+
+  if(type==="online"){
+
+    firebaseDot.classList.add(
+      "online"
+    );
+
+  }
+
+  if(type==="error"){
+
+    firebaseDot.classList.add(
+      "error"
+    );
+
+  }
+
+}
+
 
 /* =====================================================
    LOGIN
@@ -1405,12 +1890,14 @@ loginForm.addEventListener(
     event.preventDefault();
 
     const email =
-    document.getElementById("email")
+    document
+    .getElementById("email")
     .value
     .trim();
 
     const password =
-    document.getElementById("password")
+    document
+    .getElementById("password")
     .value;
 
     if(!email || !password){
@@ -1420,21 +1907,30 @@ loginForm.addEventListener(
       );
 
       return;
+
     }
 
+
     const button =
-    document.getElementById("loginButton");
+    document.getElementById(
+      "loginButton"
+    );
 
     button.disabled=true;
 
-    button.textContent="Signing in...";
+    button.textContent=
+    "Signing in...";
+
 
     try{
 
-      await signInWithEmailAndPassword(
-        auth,
-        email,
-        password
+      await withTimeout(
+        signInWithEmailAndPassword(
+          auth,
+          email,
+          password
+        ),
+        12000
       );
 
       showToast(
@@ -1460,7 +1956,8 @@ loginForm.addEventListener(
 
       button.disabled=false;
 
-      button.textContent="Sign In";
+      button.textContent=
+      "Sign In";
 
     }
 
@@ -1476,23 +1973,48 @@ onAuthStateChanged(
   auth,
   async(user)=>{
 
-    loading.style.display="none";
+    loading.style.display=
+    "none";
+
 
     if(user){
 
-      loginPage.style.display="none";
+      loginPage.style.display=
+      "none";
 
-      appElement.style.display="block";
+      appElement.style.display=
+      "block";
 
-      await loadAll();
+
+      setFirebaseStatus(
+        "online",
+        "Authenticated. Checking Firestore..."
+      );
+
+
+      /*
+        Only load dashboard counts.
+        Other collections are loaded when
+        their section is opened.
+      */
+
+      await loadDashboardCounts();
+
 
     }
 
     else{
 
-      loginPage.style.display="flex";
+      loginPage.style.display=
+      "flex";
 
-      appElement.style.display="none";
+      appElement.style.display=
+      "none";
+
+      setFirebaseStatus(
+        "error",
+        "Not signed in"
+      );
 
     }
 
@@ -1510,7 +2032,19 @@ document
   "click",
   async()=>{
 
-    await signOut(auth);
+    try{
+
+      await signOut(auth);
+
+    }
+
+    catch(error){
+
+      showToast(
+        friendlyError(error)
+      );
+
+    }
 
   }
 );
@@ -1526,31 +2060,67 @@ document
 
   button.addEventListener(
     "click",
-    ()=>{
+    async()=>{
 
       const id =
       button.dataset.page;
 
+
       document
       .querySelectorAll(".page")
       .forEach(page=>{
-        page.classList.remove("active");
+
+        page.classList.remove(
+          "active"
+        );
+
       });
+
 
       const target =
       document.getElementById(id);
 
+
       if(target){
-        target.classList.add("active");
+
+        target.classList.add(
+          "active"
+        );
+
       }
+
 
       document
       .querySelectorAll(".nav-btn")
       .forEach(btn=>{
-        btn.classList.remove("active");
+
+        btn.classList.remove(
+          "active"
+        );
+
       });
 
-      button.classList.add("active");
+
+      button.classList.add(
+        "active"
+      );
+
+
+      /*
+        Load the collection only when
+        user opens that section.
+      */
+
+      if(
+        id !== "dashboard" &&
+        collections[id]
+      ){
+
+        await loadCollection(
+          collections[id]
+        );
+
+      }
 
     }
   );
@@ -1581,7 +2151,7 @@ document
 
 
 /* =====================================================
-   DEPARTMENT
+   DEPARTMENT HTML
 ===================================================== */
 
 function departmentHTML(
@@ -1599,23 +2169,31 @@ function departmentHTML(
         Select Department
       </option>
 
-      <option value="B.Com"
-        ${value==="B.Com"?"selected":""}>
+      <option
+        value="B.Com"
+        ${value==="B.Com"?"selected":""}
+      >
         B.Com
       </option>
 
-      <option value="Sociology"
-        ${value==="Sociology"?"selected":""}>
+      <option
+        value="Sociology"
+        ${value==="Sociology"?"selected":""}
+      >
         Sociology
       </option>
 
-      <option value="English"
-        ${value==="English"?"selected":""}>
+      <option
+        value="English"
+        ${value==="English"?"selected":""}
+      >
         English
       </option>
 
-      <option value="IMA Politics"
-        ${value==="IMA Politics"?"selected":""}>
+      <option
+        value="IMA Politics"
+        ${value==="IMA Politics"?"selected":""}
+      >
         IMA Politics
       </option>
 
@@ -1627,7 +2205,7 @@ function departmentHTML(
 
 
 /* =====================================================
-   SEMESTER
+   SEMESTER HTML
 ===================================================== */
 
 function semesterHTML(
@@ -1637,13 +2215,16 @@ function semesterHTML(
 
   let html=`
 
-    <select name="${name}">
+    <select
+      name="${name}"
+    >
 
       <option value="">
         Select Semester
       </option>
 
   `;
+
 
   for(
     let i=1;
@@ -1655,7 +2236,11 @@ function semesterHTML(
 
       <option
         value="${i}"
-        ${String(value)===String(i)?"selected":""}
+        ${
+          String(value)===String(i)
+          ? "selected"
+          : ""
+        }
       >
         Semester ${i}
       </option>
@@ -1664,7 +2249,13 @@ function semesterHTML(
 
   }
 
-  html+=`</select>`;
+
+  html+=`
+
+    </select>
+
+  `;
+
 
   return html;
 
@@ -1681,40 +2272,69 @@ function openForm(
   data={}
 ){
 
-  currentType=type;
+  if(!formDefinitions[type]){
 
-  currentCollection=
+    showToast(
+      "Invalid form type."
+    );
+
+    return;
+
+  }
+
+
+  currentType =
+  type;
+
+  currentCollection =
   collections[type];
 
-  editingId=id;
+  editingId =
+  id;
 
-  editingData=data || {};
 
   modalTitle.textContent =
   id
   ? "Edit Entry"
   : "Add Entry";
 
+
   let html="";
+
 
   formDefinitions[type]
   .forEach(
     ([name,label,inputType,required])=>{
 
-      if(inputType==="textarea"){
+
+      if(
+        inputType ===
+        "textarea"
+      ){
 
         html+=`
 
           <div class="field full">
 
             <label>
+
               ${label}
-              ${required ? " *" : ""}
+
+              ${
+                required
+                ? " *"
+                : ""
+              }
+
             </label>
 
             <textarea
               name="${name}"
-              ${required ? "required" : ""}
+              ${
+                required
+                ? "required"
+                : ""
+              }
               placeholder="${label}"
             >${escapeHTML(
               data[name] ?? ""
@@ -1726,7 +2346,11 @@ function openForm(
 
       }
 
-      else if(inputType==="checkbox"){
+
+      else if(
+        inputType ===
+        "checkbox"
+      ){
 
         html+=`
 
@@ -1736,17 +2360,23 @@ function openForm(
               ${label}
             </label>
 
-            <div style="
-              padding:13px;
-              background:#08080a;
-              border:1px solid var(--border);
-              border-radius:12px
-            ">
+            <div
+              style="
+                padding:13px;
+                background:#08080a;
+                border:1px solid var(--border);
+                border-radius:12px
+              "
+            >
 
               <input
                 type="checkbox"
                 name="${name}"
-                ${data[name] ? "checked" : ""}
+                ${
+                  data[name]
+                  ? "checked"
+                  : ""
+                }
               >
 
             </div>
@@ -1757,7 +2387,11 @@ function openForm(
 
       }
 
-      else if(inputType==="department"){
+
+      else if(
+        inputType ===
+        "department"
+      ){
 
         html+=`
 
@@ -1778,7 +2412,11 @@ function openForm(
 
       }
 
-      else if(inputType==="semester"){
+
+      else if(
+        inputType ===
+        "semester"
+      ){
 
         html+=`
 
@@ -1799,6 +2437,7 @@ function openForm(
 
       }
 
+
       else{
 
         html+=`
@@ -1806,8 +2445,15 @@ function openForm(
           <div class="field">
 
             <label>
+
               ${label}
-              ${required ? " *" : ""}
+
+              ${
+                required
+                ? " *"
+                : ""
+              }
+
             </label>
 
             <input
@@ -1816,7 +2462,11 @@ function openForm(
               value="${escapeAttr(
                 data[name] ?? ""
               )}"
-              ${required ? "required" : ""}
+              ${
+                required
+                ? "required"
+                : ""
+              }
               placeholder="${label}"
             >
 
@@ -1829,9 +2479,14 @@ function openForm(
     }
   );
 
-  formFields.innerHTML=html;
 
-  modal.classList.add("show");
+  formFields.innerHTML =
+  html;
+
+
+  modal.classList.add(
+    "show"
+  );
 
 }
 
@@ -1842,7 +2497,9 @@ function openForm(
 
 function closeModal(){
 
-  modal.classList.remove("show");
+  modal.classList.remove(
+    "show"
+  );
 
   dataForm.reset();
 
@@ -1854,19 +2511,23 @@ function closeModal(){
 
   editingId=null;
 
-  editingData={};
-
 }
 
+
 document
-.getElementById("closeModalButton")
+.getElementById(
+  "closeModalButton"
+)
 .addEventListener(
   "click",
   closeModal
 );
 
+
 document
-.getElementById("cancelButton")
+.getElementById(
+  "cancelButton"
+)
 .addEventListener(
   "click",
   closeModal
@@ -1883,96 +2544,184 @@ dataForm.addEventListener(
 
     event.preventDefault();
 
+
     console.log(
       "SAVE BUTTON CLICKED"
     );
 
-    if(!currentType || !currentCollection){
+
+    if(
+      !currentType ||
+      !currentCollection
+    ){
 
       showToast(
-        "Form session expired. Please open the form again."
+        "Form session expired. Open the form again."
       );
 
       return;
+
     }
 
-    const formData =
-    new FormData(dataForm);
+
+    /*
+      Collect data safely.
+    */
 
     const data={};
 
-    formDefinitions[currentType]
-    .forEach(
-      ([name,label,inputType,required])=>{
+    let validationFailed=false;
 
-        if(inputType==="checkbox"){
 
-          const checkbox =
-          dataForm.querySelector(
-            `[name="${name}"]`
-          );
+    for(
+      const definition
+      of formDefinitions[currentType]
+    ){
 
-          data[name]=
-          checkbox
-          ? checkbox.checked
-          : false;
+      const [
+        name,
+        label,
+        inputType,
+        required
+      ] = definition;
 
-          return;
 
-        }
+      if(
+        inputType ===
+        "checkbox"
+      ){
 
-        const element =
+        const checkbox =
         dataForm.querySelector(
           `[name="${name}"]`
         );
 
-        const value =
-        element
-        ? element.value.trim()
-        : "";
+        data[name] =
+        checkbox
+        ? checkbox.checked
+        : false;
 
-        if(required && !value){
+        continue;
 
-          showToast(
-            `${label} is required.`
-          );
+      }
 
-          element?.focus();
 
-          throw new Error(
-            "Required field missing"
-          );
+      const element =
+      dataForm.querySelector(
+        `[name="${name}"]`
+      );
+
+
+      const value =
+      element
+      ? element.value.trim()
+      : "";
+
+
+      if(
+        required &&
+        !value
+      ){
+
+        showToast(
+          `${label} is required.`
+        );
+
+        if(element){
+
+          element.focus();
 
         }
 
-        data[name]=value;
+        validationFailed=true;
+
+        break;
 
       }
-    );
+
+
+      data[name]=value;
+
+    }
+
+
+    if(validationFailed){
+
+      return;
+
+    }
+
+
+    /*
+      Disable button immediately.
+    */
+
+    saveButton.disabled=true;
+
+
+    saveButton.textContent =
+    editingId
+    ? "Updating..."
+    : "Saving...";
+
+
+    /*
+      Keep these values before closeModal()
+      resets them.
+    */
+
+    const saveType =
+    currentType;
+
+    const saveCollection =
+    currentCollection;
+
+    const saveId =
+    editingId;
+
 
     try{
 
-      saveButton.disabled=true;
+      console.log(
+        "FIRESTORE REQUEST START:",
+        {
+          collection:saveCollection,
+          editingId:saveId,
+          data:data
+        }
+      );
 
-      saveButton.textContent=
-      editingId
-      ? "Updating..."
-      : "Saving...";
 
+      /* =========================
+         UPDATE
+      ========================= */
 
-      if(editingId){
+      if(saveId){
 
-        await updateDoc(
+        await withTimeout(
 
-          doc(
-            db,
-            currentCollection,
-            editingId
+          updateDoc(
+
+            doc(
+              db,
+              saveCollection,
+              saveId
+            ),
+
+            data
+
           ),
 
-          data
+          12000
 
         );
+
+
+        console.log(
+          "DOCUMENT UPDATED:",
+          saveId
+        );
+
 
         showToast(
           "Updated successfully."
@@ -1980,27 +2729,41 @@ dataForm.addEventListener(
 
       }
 
+
+      /* =========================
+         ADD
+      ========================= */
+
       else{
 
         data.createdAt =
         serverTimestamp();
 
-        const result =
-        await addDoc(
 
-          collection(
-            db,
-            currentCollection
+        const result =
+        await withTimeout(
+
+          addDoc(
+
+            collection(
+              db,
+              saveCollection
+            ),
+
+            data
+
           ),
 
-          data
+          12000
 
         );
+
 
         console.log(
           "DOCUMENT CREATED:",
           result.id
         );
+
 
         showToast(
           "Saved successfully."
@@ -2009,12 +2772,77 @@ dataForm.addEventListener(
       }
 
 
+      /*
+        Close modal only after successful
+        Firestore operation.
+      */
+
       closeModal();
 
+
+      /*
+        Reload the exact collection.
+      */
+
       await loadCollection(
-        currentCollection ||
-        collections[currentType]
+        saveCollection
       );
+
+
+      /*
+        Refresh dashboard count.
+      */
+
+      if(
+        saveCollection ===
+        collections.updates
+      ){
+
+        await loadDashboardCollection(
+          collections.updates,
+          "countUpdates"
+        );
+
+      }
+
+
+      if(
+        saveCollection ===
+        collections.pyq
+      ){
+
+        await loadDashboardCollection(
+          collections.pyq,
+          "countPyq"
+        );
+
+      }
+
+
+      if(
+        saveCollection ===
+        collections.materials
+      ){
+
+        await loadDashboardCollection(
+          collections.materials,
+          "countMaterials"
+        );
+
+      }
+
+
+      if(
+        saveCollection ===
+        collections.magazine
+      ){
+
+        await loadDashboardCollection(
+          collections.magazine,
+          "countMagazine"
+        );
+
+      }
 
     }
 
@@ -2025,14 +2853,6 @@ dataForm.addEventListener(
         error
       );
 
-      if(
-        error.message ===
-        "Required field missing"
-      ){
-
-        return;
-
-      }
 
       showToast(
         "Save failed: " +
@@ -2045,7 +2865,8 @@ dataForm.addEventListener(
 
       saveButton.disabled=false;
 
-      saveButton.textContent="Save";
+      saveButton.textContent=
+      "Save";
 
     }
 
@@ -2054,19 +2875,135 @@ dataForm.addEventListener(
 
 
 /* =====================================================
-   LOAD ALL
+   DASHBOARD COUNTS
 ===================================================== */
 
-async function loadAll(){
+async function loadDashboardCounts(){
 
-  const names =
-  Object.values(collections);
+  const jobs=[
+
+    [
+      collections.updates,
+      "countUpdates"
+    ],
+
+    [
+      collections.pyq,
+      "countPyq"
+    ],
+
+    [
+      collections.materials,
+      "countMaterials"
+    ],
+
+    [
+      collections.magazine,
+      "countMagazine"
+    ]
+
+  ];
+
+
+  let successful=0;
+
 
   for(
-    const name of names
+    const [
+      collectionName,
+      elementId
+    ]
+    of jobs
   ){
 
-    await loadCollection(name);
+    const result =
+    await loadDashboardCollection(
+      collectionName,
+      elementId
+    );
+
+
+    if(result){
+
+      successful++;
+
+    }
+
+  }
+
+
+  if(successful>0){
+
+    setFirebaseStatus(
+      "online",
+      "Firestore connected"
+    );
+
+  }
+  else{
+
+    setFirebaseStatus(
+      "error",
+      "Firestore connection failed"
+    );
+
+  }
+
+}
+
+
+/* =====================================================
+   DASHBOARD SINGLE COLLECTION
+===================================================== */
+
+async function loadDashboardCollection(
+  collectionName,
+  elementId
+){
+
+  try{
+
+    const snapshot =
+    await withTimeout(
+
+      getDocs(
+        collection(
+          db,
+          collectionName
+        )
+      ),
+
+      12000
+
+    );
+
+
+    document
+    .getElementById(elementId)
+    .textContent =
+    snapshot.size;
+
+
+    return true;
+
+  }
+
+  catch(error){
+
+    console.error(
+      "DASHBOARD LOAD ERROR:",
+      collectionName,
+      error
+    );
+
+
+    document
+    .getElementById(elementId)
+    .textContent =
+    "—";
+
+
+    return false;
 
   }
 
@@ -2081,17 +3018,72 @@ async function loadCollection(
   collectionName
 ){
 
+  const type =
+  Object.keys(collections)
+  .find(
+    key =>
+    collections[key] ===
+    collectionName
+  );
+
+
+  const target =
+  type
+  ? document.getElementById(
+      type+"Table"
+    )
+  : null;
+
+
+  if(target){
+
+    target.innerHTML=`
+
+      <div class="empty">
+
+        <div
+          class="spinner"
+          style="
+            width:28px;
+            height:28px;
+            margin:0 auto 15px
+          "
+        ></div>
+
+        Loading...
+
+      </div>
+
+    `;
+
+  }
+
+
   try{
 
-    const snapshot =
-    await getDocs(
-      collection(
-        db,
-        collectionName
-      )
+    console.log(
+      "LOADING COLLECTION:",
+      collectionName
     );
 
+
+    const snapshot =
+    await withTimeout(
+
+      getDocs(
+        collection(
+          db,
+          collectionName
+        )
+      ),
+
+      12000
+
+    );
+
+
     const records=[];
+
 
     snapshot.forEach(
       item=>{
@@ -2107,15 +3099,30 @@ async function loadCollection(
       }
     );
 
+
+    recordsCache[collectionName]=
+    records;
+
+
     renderCollection(
       collectionName,
       records
     );
 
+
     updateCounts(
       collectionName,
       records.length
     );
+
+
+    setFirebaseStatus(
+      "online",
+      "Firestore connected"
+    );
+
+
+    return true;
 
   }
 
@@ -2127,6 +3134,35 @@ async function loadCollection(
       error
     );
 
+
+    if(target){
+
+      target.innerHTML=`
+
+        <div class="empty">
+
+          Unable to load data.
+
+          <br><br>
+
+          <span
+            style="
+              color:#ff7189;
+              font-size:12px
+            "
+          >
+            ${escapeHTML(
+              friendlyError(error)
+            )}
+          </span>
+
+        </div>
+
+      `;
+
+    }
+
+
     showToast(
       "Could not load " +
       collectionName +
@@ -2134,13 +3170,22 @@ async function loadCollection(
       friendlyError(error)
     );
 
+
+    setFirebaseStatus(
+      "error",
+      "Firestore error"
+    );
+
+
+    return false;
+
   }
 
 }
 
 
 /* =====================================================
-   RENDER
+   RENDER COLLECTION
 ===================================================== */
 
 function renderCollection(
@@ -2156,23 +3201,40 @@ function renderCollection(
     collectionName
   );
 
+
   if(!type)
   return;
+
 
   const target =
   document.getElementById(
     type+"Table"
   );
 
+
   if(!target)
   return;
+
 
   if(!records.length){
 
     target.innerHTML=`
 
       <div class="empty">
+
         No records found.
+
+        <br><br>
+
+        <span
+          style="
+            font-size:12px;
+            color:#555
+          "
+        >
+          Click the Add button above to create one.
+        </span>
+
       </div>
 
     `;
@@ -2181,10 +3243,15 @@ function renderCollection(
 
   }
 
+
   const columns =
   formDefinitions[type]
   .slice(0,4)
-  .map(item=>item[0]);
+  .map(
+    item =>
+    item[0]
+  );
+
 
   let html=`
 
@@ -2195,44 +3262,67 @@ function renderCollection(
         <thead>
 
           <tr>
+
   `;
+
 
   columns.forEach(
     column=>{
 
       html+=`
+
         <th>
           ${pretty(column)}
         </th>
+
       `;
 
     }
   );
 
+
   html+=`
 
-            <th>
-              Actions
-            </th>
+        <th>
+          Actions
+        </th>
 
-          </tr>
+      </tr>
 
-        </thead>
+    </thead>
 
-        <tbody>
+    <tbody>
+
   `;
 
 
   records.forEach(
     record=>{
 
-      html+=`<tr>`;
+      /*
+        Cache record.
+      */
+
+      const cacheKey =
+      `${type}_${record.id}`;
+
+      recordsCache[cacheKey]=
+      record;
+
+
+      html+=`
+
+        <tr>
+
+      `;
+
 
       columns.forEach(
         column=>{
 
           let value =
           record[column] ?? "";
+
 
           if(
             typeof value ===
@@ -2246,16 +3336,52 @@ function renderCollection(
 
           }
 
+
+          /*
+            Firestore Timestamp handling.
+          */
+
+          if(
+            value &&
+            typeof value ===
+            "object" &&
+            value.seconds
+          ){
+
+            try{
+
+              value =
+              new Date(
+                value.seconds * 1000
+              ).toLocaleDateString();
+
+            }
+
+            catch(e){
+
+              value =
+              String(value);
+
+            }
+
+          }
+
+
           value =
           String(value);
 
-          if(value.length>65){
+
+          if(
+            value.length >
+            65
+          ){
 
             value =
             value.slice(0,65) +
             "...";
 
           }
+
 
           html+=`
 
@@ -2269,11 +3395,6 @@ function renderCollection(
       );
 
 
-      const safeData =
-      encodeURIComponent(
-        JSON.stringify(record)
-      );
-
       html+=`
 
         <td>
@@ -2283,17 +3404,17 @@ function renderCollection(
             <button
               class="btn btn-small edit-btn"
               data-type="${type}"
-              data-id="${record.id}"
-              data-data="${safeData}"
+              data-id="${escapeAttr(record.id)}"
               type="button"
             >
               Edit
             </button>
 
+
             <button
               class="btn btn-small btn-danger delete-btn"
               data-collection="${collectionName}"
-              data-id="${record.id}"
+              data-id="${escapeAttr(record.id)}"
               type="button"
             >
               Delete
@@ -2305,7 +3426,12 @@ function renderCollection(
 
       `;
 
-      html+=`</tr>`;
+
+      html+=`
+
+        </tr>
+
+      `;
 
     }
   );
@@ -2313,7 +3439,7 @@ function renderCollection(
 
   html+=`
 
-        </tbody>
+      </tbody>
 
       </table>
 
@@ -2321,10 +3447,14 @@ function renderCollection(
 
   `;
 
-  target.innerHTML=html;
+
+  target.innerHTML =
+  html;
 
 
-  /* EDIT BUTTONS */
+  /* =========================
+     EDIT
+  ========================= */
 
   target
   .querySelectorAll(".edit-btn")
@@ -2334,17 +3464,33 @@ function renderCollection(
       "click",
       ()=>{
 
+        const key =
+        `${button.dataset.type}_${button.dataset.id}`;
+
+
         const data =
-        JSON.parse(
-          decodeURIComponent(
-            button.dataset.data
-          )
-        );
+        recordsCache[key];
+
+
+        if(!data){
+
+          showToast(
+            "Record could not be opened."
+          );
+
+          return;
+
+        }
+
 
         openForm(
+
           button.dataset.type,
+
           button.dataset.id,
+
           data
+
         );
 
       }
@@ -2353,7 +3499,9 @@ function renderCollection(
   });
 
 
-  /* DELETE BUTTONS */
+  /* =========================
+     DELETE
+  ========================= */
 
   target
   .querySelectorAll(".delete-btn")
@@ -2364,8 +3512,11 @@ function renderCollection(
       async()=>{
 
         await deleteRecord(
+
           button.dataset.collection,
+
           button.dataset.id
+
         );
 
       }
@@ -2390,28 +3541,99 @@ async function deleteRecord(
     "Are you sure you want to delete this record?"
   );
 
+
   if(!yes)
   return;
 
+
   try{
 
-    await deleteDoc(
+    showToast(
+      "Deleting..."
+    );
 
-      doc(
-        db,
-        collectionName,
-        id
-      )
+
+    await withTimeout(
+
+      deleteDoc(
+
+        doc(
+          db,
+          collectionName,
+          id
+        )
+
+      ),
+
+      12000
 
     );
+
 
     showToast(
       "Deleted successfully."
     );
 
+
     await loadCollection(
       collectionName
     );
+
+
+    /*
+      Refresh dashboard count.
+    */
+
+    if(
+      collectionName ===
+      collections.updates
+    ){
+
+      await loadDashboardCollection(
+        collections.updates,
+        "countUpdates"
+      );
+
+    }
+
+
+    if(
+      collectionName ===
+      collections.pyq
+    ){
+
+      await loadDashboardCollection(
+        collections.pyq,
+        "countPyq"
+      );
+
+    }
+
+
+    if(
+      collectionName ===
+      collections.materials
+    ){
+
+      await loadDashboardCollection(
+        collections.materials,
+        "countMaterials"
+      );
+
+    }
+
+
+    if(
+      collectionName ===
+      collections.magazine
+    ){
+
+      await loadDashboardCollection(
+        collections.magazine,
+        "countMagazine"
+      );
+
+    }
 
   }
 
@@ -2421,6 +3643,7 @@ async function deleteRecord(
       "DELETE ERROR:",
       error
     );
+
 
     showToast(
       "Delete failed: " +
@@ -2450,9 +3673,11 @@ function updateCounts(
     .getElementById(
       "countUpdates"
     )
-    .textContent=count;
+    .textContent =
+    count;
 
   }
+
 
   if(
     collectionName ===
@@ -2463,9 +3688,11 @@ function updateCounts(
     .getElementById(
       "countPyq"
     )
-    .textContent=count;
+    .textContent =
+    count;
 
   }
+
 
   if(
     collectionName ===
@@ -2476,9 +3703,11 @@ function updateCounts(
     .getElementById(
       "countMaterials"
     )
-    .textContent=count;
+    .textContent =
+    count;
 
   }
+
 
   if(
     collectionName ===
@@ -2489,7 +3718,8 @@ function updateCounts(
     .getElementById(
       "countMagazine"
     )
-    .textContent=count;
+    .textContent =
+    count;
 
   }
 
@@ -2497,16 +3727,18 @@ function updateCounts(
 
 
 /* =====================================================
-   HELPERS
+   PRETTY TEXT
 ===================================================== */
 
 function pretty(text){
 
   return text
+
     .replace(
       /([A-Z])/g,
       " $1"
     )
+
     .replace(
       /^./,
       char =>
@@ -2515,6 +3747,10 @@ function pretty(text){
 
 }
 
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
 
 function escapeHTML(value){
 
@@ -2548,6 +3784,10 @@ function escapeHTML(value){
 }
 
 
+/* =====================================================
+   ESCAPE ATTRIBUTE
+===================================================== */
+
 function escapeAttr(value){
 
   return escapeHTML(value);
@@ -2555,44 +3795,64 @@ function escapeAttr(value){
 }
 
 
-function showToast(message){
+/* =====================================================
+   TOAST
+===================================================== */
+
+function showToast(
+  message
+){
 
   const toast =
   document.getElementById(
     "toast"
   );
 
+
   toast.textContent =
   message;
+
 
   toast.classList.add(
     "show"
   );
 
+
   clearTimeout(
     window.toastTimer
   );
 
+
   window.toastTimer =
   setTimeout(
     ()=>{
+
       toast.classList.remove(
         "show"
       );
+
     },
-    4000
+    5000
   );
 
 }
 
 
-function friendlyError(error){
+/* =====================================================
+   FRIENDLY ERROR
+===================================================== */
+
+function friendlyError(
+  error
+){
 
   const code =
   error?.code || "";
 
+
   const message =
   error?.message || "";
+
 
   const errors={
 
@@ -2624,31 +3884,74 @@ function friendlyError(error){
     "Firebase is temporarily unavailable.",
 
     "not-found":
-    "Firestore document was not found."
+    "Firestore document was not found.",
+
+    "firestore/timeout":
+    "Firestore request timed out. Check Firestore Database, Rules and internet connection."
 
   };
 
-  if(errors[code])
-  return errors[code];
 
-  if(message)
-  return message;
+  if(errors[code]){
 
-  return code ||
-  "Something went wrong.";
+    return errors[code];
+
+  }
+
+
+  if(
+    message &&
+    message.toLowerCase()
+    .includes("permission")
+  ){
+
+    return(
+      "Permission denied. Check Firestore Rules."
+    );
+
+  }
+
+
+  if(
+    message &&
+    message.toLowerCase()
+    .includes("network")
+  ){
+
+    return(
+      "Network error. Check your internet connection."
+    );
+
+  }
+
+
+  if(message){
+
+    return message;
+
+  }
+
+
+  return(
+    code ||
+    "Something went wrong."
+  );
 
 }
 
 
 /* =====================================================
-   CLOSE MODAL WHEN CLICKING OUTSIDE
+   OUTSIDE MODAL CLICK
 ===================================================== */
 
 modal.addEventListener(
   "click",
   event=>{
 
-    if(event.target === modal){
+    if(
+      event.target ===
+      modal
+    ){
 
       closeModal();
 
@@ -2667,8 +3970,11 @@ document.addEventListener(
   event=>{
 
     if(
-      event.key === "Escape" &&
-      modal.classList.contains("show")
+      event.key ===
+      "Escape" &&
+      modal.classList.contains(
+        "show"
+      )
     ){
 
       closeModal();
