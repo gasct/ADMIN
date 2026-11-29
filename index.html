@@ -429,7 +429,8 @@ const auth = getAuth(app);
   Works on networks that block the normal Firestore stream.
 */
 
-const db = getFirestore(app);
+/* Your Firestore database ID is "default" (not "(default)") */
+const db = getFirestore(app, "default");
 
 
 /* =====================================================
