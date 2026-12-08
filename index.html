@@ -106,6 +106,24 @@ td{color:#ddd;}
 .actions{display:flex;gap:6px;}
 .empty{padding:40px;text-align:center;color:#666;}
 
+/* YEAR GROUP ROW (PYQ) */
+td.year-row{
+  background:rgba(255,23,68,.08);
+  color:#ff6682;
+  font-weight:800;
+  font-size:14px;
+  border-left:3px solid var(--red);
+}
+
+td.dept-row{
+  background:rgba(255,255,255,.035);
+  color:#fff;
+  font-weight:700;
+  font-size:12px;
+  padding-left:22px;
+  border-left:3px solid rgba(255,23,68,.45);
+}
+
 /* MODAL */
 .modal{position:fixed;z-index:100;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);}
 .modal.show{display:flex;}
@@ -296,7 +314,7 @@ td{color:#ddd;}
 <!-- PYQ -->
 <section id="pyq" class="page">
   <div class="page-head">
-    <div><h1>Previous Year Questions</h1><p>Department and semester-wise PYQ management.</p></div>
+    <div><h1>Previous Year Questions</h1><p>Department and semester-wise PYQ management, grouped by year.</p></div>
     <button class="btn btn-primary add-button" data-type="pyq" type="button">+ Add PYQ</button>
   </div>
   <div class="panel"><div id="pyqTable"></div></div>
@@ -1274,6 +1292,21 @@ function renderCollection(collectionName, records){
     .slice(0, 4)
     .map(item => item[0]);
 
+  /* PYQ: newest year first, then department, then semester */
+
+  let lastYear = null;
+  let lastDept = null;
+
+  if(type === "pyq"){
+
+    records = [...records].sort((a, b) =>
+      (Number(b.year) || 0) - (Number(a.year) || 0) ||
+      String(a.department).localeCompare(String(b.department)) ||
+      String(a.semester).localeCompare(String(b.semester), undefined, {numeric:true})
+    );
+
+  }
+
   let html = `<div class="table-wrap"><table><thead><tr>`;
 
   columns.forEach(column => {
@@ -1283,6 +1316,37 @@ function renderCollection(collectionName, records){
   html += `<th>Actions</th></tr></thead><tbody>`;
 
   records.forEach(record => {
+
+    /* PYQ: year heading row */
+
+    if(type === "pyq" && record.year !== lastYear){
+
+      lastYear = record.year;
+      lastDept = null;
+
+      html += `
+        <tr>
+          <td class="year-row" colspan="${columns.length + 1}">
+            ${escapeHTML(String(record.year || "Other"))}
+          </td>
+        </tr>`;
+
+    }
+
+    /* PYQ: department heading row (inside each year) */
+
+    if(type === "pyq" && record.department !== lastDept){
+
+      lastDept = record.department;
+
+      html += `
+        <tr>
+          <td class="dept-row" colspan="${columns.length + 1}">
+            ${escapeHTML(String(record.department || "No Department"))}
+          </td>
+        </tr>`;
+
+    }
 
     html += `<tr>`;
 
@@ -1678,3 +1742,4 @@ document.addEventListener("keydown", event => {
 
 </body>
 </html>
+l
