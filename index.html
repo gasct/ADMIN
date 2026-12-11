@@ -2,1744 +2,868 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SFI GASCT | Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARTICLE | Ideas. In Words.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0;}
 :root{
-  --bg:#050505;--panel:#0d0d0f;--red:#ff1744;--red2:#a90024;--white:#f5f5f7;
-  --muted:#85858d;--border:rgba(255,255,255,.08);--green:#20d47a;--yellow:#ffc107;
-}
-html{scroll-behavior:smooth;}
-body{
-  font-family:Inter,Arial,sans-serif;
-  background:
-    radial-gradient(circle at 85% 0%,rgba(255,20,60,.12),transparent 28%),
-    radial-gradient(circle at 10% 90%,rgba(255,0,50,.07),transparent 28%),
-    var(--bg);
-  color:var(--white);min-height:100vh;
-}
-button,input,textarea,select{font:inherit;}
-button{cursor:pointer;}
-
-/* LOADING */
-.loading{position:fixed;inset:0;z-index:9999;background:#050505;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
-.spinner{width:42px;height:42px;border:3px solid #27272b;border-top-color:var(--red);border-radius:50%;animation:spin .8s linear infinite;}
-@keyframes spin{to{transform:rotate(360deg);}}
-
-/* LOGIN */
-#loginPage{min-height:100vh;display:none;align-items:center;justify-content:center;padding:20px;}
-.login-card{width:min(440px,100%);padding:38px;border-radius:28px;background:rgba(15,15,18,.9);border:1px solid var(--border);box-shadow:0 30px 100px rgba(0,0,0,.7);backdrop-filter:blur(20px);}
-.login-logo{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;font-weight:900;font-size:21px;background:linear-gradient(145deg,#ff1744,#760018);box-shadow:0 18px 45px rgba(255,0,50,.2);margin-bottom:24px;}
-.login-card h1{font-size:30px;margin-bottom:7px;}
-.login-card>p{color:var(--muted);margin-bottom:28px;}
-
-/* FORM */
-.field{margin-bottom:15px;}
-.field label{display:block;color:#a7a7ad;font-size:12px;margin-bottom:8px;}
-input,textarea,select{width:100%;color:#fff;background:#08080a;border:1px solid var(--border);border-radius:12px;padding:13px 14px;outline:none;transition:.2s;}
-input:focus,textarea:focus,select:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(255,23,68,.08);}
-textarea{min-height:120px;resize:vertical;}
-select option{background:#111;}
-input[type="checkbox"]{width:auto;accent-color:var(--red);}
-
-/* BUTTON */
-.btn{border:0;color:#fff;background:#18181c;border-radius:11px;padding:11px 15px;transition:.2s;}
-.btn:hover{transform:translateY(-1px);}
-.btn:active{transform:scale(.98);}
-.btn-primary{background:linear-gradient(135deg,#ff1744,#a90024);box-shadow:0 10px 30px rgba(255,0,50,.16);}
-.btn-danger{background:#350b13;color:#ff7189;}
-.btn-small{padding:7px 10px;font-size:12px;}
-.btn:disabled{opacity:.55;cursor:not-allowed;transform:none;}
-
-/* APP */
-#app{display:none;}
-.topbar{height:74px;position:fixed;z-index:50;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:rgba(5,5,5,.82);border-bottom:1px solid var(--border);backdrop-filter:blur(18px);}
-.brand{display:flex;align-items:center;gap:12px;}
-.brand-mark{width:43px;height:43px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#ff1744,#760018);font-weight:900;}
-.brand-title{font-size:14px;font-weight:800;}
-.brand-sub{display:block;color:#666;font-size:9px;letter-spacing:1.5px;margin-top:3px;}
-
-/* SIDEBAR */
-.sidebar{position:fixed;z-index:40;top:74px;bottom:0;left:0;width:245px;padding:18px 13px;overflow-y:auto;background:rgba(8,8,10,.96);border-right:1px solid var(--border);}
-.nav-title{color:#555;font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:14px 11px 8px;}
-.nav-btn{width:100%;border:0;background:transparent;color:#919198;text-align:left;padding:11px 12px;border-radius:10px;margin-bottom:3px;}
-.nav-btn:hover,.nav-btn.active{color:#fff;background:rgba(255,23,68,.10);}
-.nav-btn.active{border-left:2px solid var(--red);}
-
-/* MAIN */
-.main{margin-left:245px;padding:105px 30px 45px;}
-.page{display:none;}
-.page.active{display:block;}
-.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;}
-.page-head h1{font-size:30px;}
-.page-head p{color:var(--muted);font-size:13px;margin-top:6px;}
-
-/* STATS */
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-bottom:22px;}
-.stat{padding:20px;border:1px solid var(--border);border-radius:18px;background:linear-gradient(145deg,#111114,#09090b);}
-.stat span{color:#777;font-size:11px;}
-.stat strong{display:block;font-size:30px;margin-top:8px;}
-
-/* STATUS */
-.status{display:flex;align-items:center;gap:10px;padding:13px 15px;margin-top:15px;border-radius:12px;background:#09090b;border:1px solid var(--border);}
-.status-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#777;}
-.status-dot.green{background:var(--green);box-shadow:0 0 12px rgba(32,212,122,.5);}
-.status-dot.red{background:var(--red);box-shadow:0 0 12px rgba(255,23,68,.5);}
-.status-dot.yellow{background:var(--yellow);}
-
-/* PANEL */
-.panel{padding:22px;margin-bottom:20px;border:1px solid var(--border);border-radius:20px;background:rgba(14,14,17,.84);}
-.panel h3{margin-bottom:15px;}
-
-/* FORM GRID */
-.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
-.full{grid-column:1/-1;}
-
-/* TABLE */
-.table-wrap{overflow-x:auto;}
-table{width:100%;min-width:720px;border-collapse:collapse;}
-th,td{padding:13px 11px;text-align:left;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px;}
-th{color:#666;font-size:10px;text-transform:uppercase;letter-spacing:.7px;}
-td{color:#ddd;}
-.actions{display:flex;gap:6px;}
-.empty{padding:40px;text-align:center;color:#666;}
-
-/* YEAR GROUP ROW (PYQ) */
-td.year-row{
-  background:rgba(255,23,68,.08);
-  color:#ff6682;
-  font-weight:800;
-  font-size:14px;
-  border-left:3px solid var(--red);
+    --paper:#f5f1e9;
+    --white:#fffdf8;
+    --ink:#171717;
+    --muted:#77736c;
+    --red:#8d202b;
+    --line:#ded8cd;
+    --serif:'Playfair Display',serif;
+    --sans:'DM Sans',sans-serif;
 }
 
-td.dept-row{
-  background:rgba(255,255,255,.035);
-  color:#fff;
-  font-weight:700;
-  font-size:12px;
-  padding-left:22px;
-  border-left:3px solid rgba(255,23,68,.45);
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+
+.container{width:min(1180px,92%);margin:auto;}
+
+.topline{
+    border-bottom:1px solid var(--line);padding:12px 0;font-size:11px;letter-spacing:2px;
+    text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:15px;
 }
 
-/* MODAL */
-.modal{position:fixed;z-index:100;inset:0;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);}
-.modal.show{display:flex;}
-.modal-box{width:min(720px,100%);max-height:90vh;overflow-y:auto;padding:25px;border:1px solid var(--border);border-radius:22px;background:#0d0d10;}
-.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
-.close{width:36px;height:36px;border:0;border-radius:10px;background:#19191d;color:#fff;font-size:20px;}
+header{padding:28px 0 24px;border-bottom:1px solid var(--line);}
+.brand{text-align:center;}
+.brand h1{font-family:var(--serif);font-size:clamp(48px,9vw,88px);letter-spacing:5px;font-weight:700;line-height:1;}
+.brand p{margin-top:12px;color:var(--red);letter-spacing:5px;font-size:11px;font-weight:700;text-transform:uppercase;}
 
-/* PENDING ARTICLES */
-.pending-item{padding:18px;margin-bottom:12px;border:1px solid var(--border);border-radius:16px;background:#09090b;}
-.pending-item h4{font-size:16px;margin-bottom:6px;}
-.pending-meta{color:#888;font-size:12px;margin-bottom:10px;}
-.pending-summary{color:#bbb;font-size:13px;line-height:1.7;margin-bottom:10px;}
-.pending-item details{margin-bottom:14px;}
-.pending-item summary{cursor:pointer;color:var(--red);font-size:12px;font-weight:700;}
-.pending-body{margin-top:10px;padding:14px;border-radius:12px;background:#050505;border:1px solid var(--border);color:#ddd;font-size:13px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow-y:auto;}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px;}
-.panel-head h3{margin:0;}
-.badge-count{display:inline-block;min-width:22px;padding:2px 8px;margin-left:8px;border-radius:20px;background:var(--red);color:#fff;font-size:12px;text-align:center;}
+nav{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;padding:17px 0;border-bottom:1px solid var(--line);}
+nav a{text-decoration:none;color:var(--ink);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;}
+nav a:hover{color:var(--red)}
 
-/* TOAST */
-.toast{position:fixed;right:20px;bottom:20px;z-index:300;max-width:420px;padding:14px 17px;border-radius:12px;background:#151519;border:1px solid var(--border);border-left:3px solid var(--red);transform:translateY(120px);opacity:0;transition:.3s;}
-.toast.show{transform:translateY(0);opacity:1;}
+.hero{padding:65px 0 55px;text-align:center;border-bottom:1px solid var(--line);}
+.eyebrow{color:var(--red);font-size:11px;font-weight:800;letter-spacing:3px;text-transform:uppercase;}
+.hero h2{font-family:var(--serif);font-size:clamp(42px,7vw,76px);line-height:1.08;max-width:850px;margin:20px auto;font-weight:600;}
+.hero h2 span{color:var(--red);font-style:italic}
+.hero p{color:var(--muted);font-size:14px;line-height:1.8;max-width:570px;margin:0 auto;}
 
-/* RESPONSIVE */
-@media(max-width:850px){
-  .sidebar{width:70px;padding:14px 7px;}
-  .nav-title{display:none;}
-  .nav-btn{font-size:0;text-align:center;padding:13px 5px;}
-  .nav-btn::before{content:"•";font-size:20px;color:#777;}
-  .nav-btn.active::before{color:var(--red);}
-  .main{margin-left:70px;padding:95px 16px 30px;}
-  .brand-title,.brand-sub{display:none;}
-  .stats{grid-template-columns:repeat(2,1fr);}
-  .form-grid{grid-template-columns:1fr;}
-  .full{grid-column:auto;}
+.section{padding:55px 0;border-bottom:1px solid var(--line);}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:27px;}
+.section-heading h2{font-family:var(--serif);font-size:34px;font-weight:600;}
+.section-heading p{font-size:11px;letter-spacing:2px;color:var(--red);font-weight:700;text-transform:uppercase;}
+
+.featured{display:grid;grid-template-columns:1.2fr .8fr;background:var(--white);border:1px solid var(--line);}
+.featured-image{min-height:340px;background:#292522;display:flex;align-items:center;justify-content:center;padding:35px;color:#e8dfd1;text-align:center;}
+.featured-image .image-word{font-family:var(--serif);font-size:clamp(35px,6vw,65px);line-height:1.1;}
+.featured-content{padding:42px;display:flex;flex-direction:column;justify-content:center;}
+.category{color:var(--red);text-transform:uppercase;letter-spacing:2px;font-size:10px;font-weight:800;}
+.featured-content h3{font-family:var(--serif);font-size:34px;line-height:1.2;margin:17px 0;}
+.featured-content p{color:var(--muted);font-size:13px;line-height:1.8;}
+.meta{font-size:11px;color:var(--muted);margin-top:20px;}
+.read-btn{margin-top:24px;align-self:flex-start;border:0;background:var(--red);color:white;padding:13px 22px;font-size:10px;letter-spacing:1.5px;font-weight:800;text-transform:uppercase;}
+.read-btn:hover{background:#68151e}
+
+.category-list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;}
+.category-btn{border:1px solid var(--line);background:transparent;padding:10px 17px;font-size:10px;letter-spacing:1px;font-weight:700;text-transform:uppercase;}
+.category-btn.active,.category-btn:hover{background:var(--ink);color:white;border-color:var(--ink);}
+
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.article-card{background:var(--white);border:1px solid var(--line);transition:.2s;display:flex;flex-direction:column;}
+.article-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #0000000d;}
+.card-top{min-height:145px;background:#252321;color:#e8dfd1;padding:25px;display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--serif);font-size:29px;}
+.card-content{padding:23px;flex:1}
+.card-content h3{font-family:var(--serif);font-size:23px;line-height:1.3;margin:12px 0;}
+.card-content p{color:var(--muted);font-size:12px;line-height:1.8;}
+.card-footer{border-top:1px solid var(--line);padding:15px 23px;display:flex;justify-content:space-between;align-items:center;font-size:10px;color:var(--muted);}
+.card-footer button{border:0;background:none;color:var(--red);font-size:10px;font-weight:800;letter-spacing:1px;}
+
+.empty-state{grid-column:1/-1;text-align:center;padding:50px 20px;border:1px dashed var(--line);color:var(--muted);font-size:13px;line-height:1.8;}
+
+.archive-list{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;}
+.archive-month{background:var(--white);border:1px solid var(--line);padding:22px;}
+.archive-month h3{font-family:var(--serif);font-size:22px;margin-bottom:10px;}
+.archive-month p{color:var(--muted);font-size:11px;}
+.archive-month button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);padding:12px 0;margin-top:12px;background:none;color:var(--ink);font-family:var(--serif);font-size:15px;}
+
+.submit-area{background:#211f1d;color:#fff;padding:55px 0;}
+.submit-area .section-heading h2{color:white}
+.submit-area .section-heading p{color:#d58b91}
+.submit-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;}
+.submit-info h3{font-family:var(--serif);font-size:35px;line-height:1.2;margin-bottom:18px;}
+.submit-info p{color:#c0bbb4;font-size:13px;line-height:1.9;margin-bottom:15px;}
+.window-note{display:inline-block;border:1px solid #65504e;color:#e5b8bb;padding:12px 15px;font-size:11px;line-height:1.7;margin-top:10px;}
+.submit-form{background:#fffdf8;color:var(--ink);padding:28px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;}
+.field{margin-bottom:15px}
+.field.full{grid-column:1/-1}
+.field label{display:block;font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;padding:13px;outline:none;font-size:13px;color:var(--ink);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--red)}
+.field textarea{min-height:145px;resize:vertical;line-height:1.7;}
+.submit-btn{width:100%;padding:15px;background:var(--red);color:white;border:0;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;}
+.submit-btn:disabled{opacity:.5;cursor:not-allowed;}
+.form-message{margin-top:13px;font-size:12px;line-height:1.6;}
+
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:10px;letter-spacing:2px;text-transform:uppercase;}
+footer strong{color:var(--red)}
+
+.reader{position:fixed;inset:0;z-index:1000;background:var(--paper);overflow-y:auto;display:none;}
+.reader.show{display:block}
+.reader-inner{width:min(780px,90%);margin:55px auto;}
+.reader-close{border:1px solid var(--line);background:transparent;padding:10px 17px;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:45px;}
+.reader-inner h1{font-family:var(--serif);font-size:clamp(35px,6vw,58px);line-height:1.15;margin:18px 0;}
+.reader-summary{color:var(--muted);font-size:16px;line-height:1.8;margin:20px 0;}
+.reader-body{border-top:1px solid var(--line);margin-top:30px;padding-top:30px;font-size:15px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere;}
+.status-line{font-size:11px;color:var(--muted);margin-top:12px;}
+
+@media(max-width:800px){
+    .featured{grid-template-columns:1fr}
+    .featured-image{min-height:220px}
+    .featured-content{padding:28px}
+    .article-grid{grid-template-columns:repeat(2,1fr)}
+    .archive-list{grid-template-columns:repeat(2,1fr)}
+    .submit-layout{grid-template-columns:1fr}
 }
-@media(max-width:520px){
-  .topbar{padding:0 14px;}
-  .page-head{align-items:flex-start;flex-direction:column;}
-  .page-head h1{font-size:25px;}
-  .stats{grid-template-columns:1fr 1fr;}
-  .login-card{padding:26px;}
-  .modal{padding:10px;}
-  .modal-box{padding:20px;}
+@media(max-width:560px){
+    .topline{font-size:9px;letter-spacing:1px}
+    nav{gap:15px}
+    nav a{font-size:9px}
+    .hero{padding:48px 0}
+    .section{padding:40px 0}
+    .section-heading h2{font-size:28px}
+    .article-grid{grid-template-columns:1fr}
+    .archive-list{grid-template-columns:1fr}
+    .form-grid{grid-template-columns:1fr}
+    .field.full{grid-column:auto}
+    .submit-form{padding:20px}
+}
+
+/* ===== OVERFLOW FIX + IMAGE STYLES ===== */
+html,body{overflow-x:hidden}
+.featured{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.article-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.featured>*,.article-card,.card-content{min-width:0}
+.featured-content h3,.card-content h3,.reader-inner h1,
+.featured-content p,.card-content p,.reader-summary{overflow-wrap:anywhere;word-break:break-word}
+
+.featured-image,.card-top{position:relative;overflow:hidden}
+.has-img{padding:0!important}
+.has-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reader-img{display:none;width:100%;max-height:420px;object-fit:cover;margin:20px 0}
+.img-preview{display:none;max-width:100%;max-height:160px;margin-top:10px}
+
+@media(max-width:800px){
+  .featured{grid-template-columns:minmax(0,1fr)}
+  .article-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  .article-grid{grid-template-columns:minmax(0,1fr)}
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOADING -->
-<div id="loading" class="loading">
-  <div class="spinner"></div>
-  <div style="color:#777;font-size:13px">Connecting to Firebase...</div>
+<div class="container">
+    <div class="topline">
+        <span>Student Editorial Platform</span>
+        <span id="todayDate">Ideas • Opinions • Perspectives</span>
+    </div>
 </div>
 
-<!-- LOGIN -->
-<section id="loginPage">
-  <div class="login-card">
-    <div class="login-logo">SFI</div>
-    <h1>Admin Portal</h1>
-    <p>SFI GASCT Digital Control Center</p>
-
-    <form id="loginForm">
-      <div class="field">
-        <label>ADMIN EMAIL</label>
-        <input id="email" type="email" placeholder="Enter admin email" required>
-      </div>
-      <div class="field">
-        <label>PASSWORD</label>
-        <input id="password" type="password" placeholder="Enter password" required>
-      </div>
-      <button id="loginButton" class="btn btn-primary" style="width:100%" type="submit">Sign In</button>
-    </form>
-  </div>
-</section>
-
-<!-- ADMIN APP -->
-<div id="app">
-
-<header class="topbar">
-  <div class="brand">
-    <div class="brand-mark">SFI</div>
-    <div>
-      <span class="brand-title">SFI GASCT</span>
-      <span class="brand-sub">ADMIN CONTROL CENTER</span>
+<header>
+    <div class="container brand">
+        <h1>ARTICLE</h1>
+        <p>Ideas. In Words.</p>
     </div>
-  </div>
-  <button class="btn btn-small" id="logoutButton" type="button">Logout</button>
 </header>
 
-<aside class="sidebar">
-  <div class="nav-title">Overview</div>
-  <button class="nav-btn active" data-page="dashboard" type="button">Dashboard</button>
+<div class="container">
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#latest">Latest Articles</a>
+        <a href="#archive">Archive</a>
+        <a href="#submit">Submit Article</a>
+    </nav>
+</div>
 
-  <div class="nav-title">Students</div>
-  <button class="nav-btn" data-page="updates" type="button">College Updates</button>
-  <button class="nav-btn" data-page="calendar" type="button">Academic Calendar</button>
-  <button class="nav-btn" data-page="pyq" type="button">Previous Year Questions</button>
-  <button class="nav-btn" data-page="materials" type="button">Study Materials</button>
-  <button class="nav-btn" data-page="notices" type="button">Important Notices</button>
-  <button class="nav-btn" data-page="dwd" type="button">DWD</button>
-
-  <div class="nav-title">SFI Unit</div>
-  <button class="nav-btn" data-page="about" type="button">About Unit</button>
-  <button class="nav-btn" data-page="members" type="button">Unit Members</button>
-  <button class="nav-btn" data-page="activities" type="button">Activities</button>
-  <button class="nav-btn" data-page="gallery" type="button">Gallery</button>
-
-  <div class="nav-title">Magazine</div>
-  <button class="nav-btn" data-page="magazine" type="button">Magazine Editions</button>
-
-  <div class="nav-title">Articles</div>
-  <button class="nav-btn" data-page="articles" type="button">Student Articles</button>
-</aside>
-
-<main class="main">
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="page active">
-  <div class="page-head">
-    <div>
-      <h1>Dashboard</h1>
-      <p>Manage the SFI GASCT digital ecosystem.</p>
-    </div>
-  </div>
-
-  <div class="stats">
-    <div class="stat"><span>COLLEGE UPDATES</span><strong id="countUpdates">0</strong></div>
-    <div class="stat"><span>PYQ PAPERS</span><strong id="countPyq">0</strong></div>
-    <div class="stat"><span>STUDY MATERIALS</span><strong id="countMaterials">0</strong></div>
-    <div class="stat"><span>MAGAZINES</span><strong id="countMagazine">0</strong></div>
-    <div class="stat"><span>PENDING ARTICLES</span><strong id="countPending">0</strong></div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-head">
-      <h3>Pending Articles <span class="badge-count" id="pendingBadge">0</span></h3>
-      <button class="btn btn-small" id="refreshPending" type="button">Refresh</button>
-    </div>
-    <div id="pendingArticles"><div class="empty">Loading...</div></div>
-  </div>
-
-  <div class="panel">
-    <h3>Firebase Status</h3>
-    <p style="color:#777;font-size:13px">
-      Connected Project: <strong style="color:#fff">sfi-gasct</strong>
+<main>
+<section class="hero container" id="home">
+    <div class="eyebrow">A space for student voices</div>
+    <h2>Ideas deserve to be <span>heard.</span></h2>
+    <p>
+        A space for thoughts, perspectives and creative expressions.
+        Read, reflect and contribute your ideas.
     </p>
+</section>
 
-    <div class="status">
-      <span id="statusDot" class="status-dot yellow"></span>
-      <span id="firebaseStatus" style="color:#aaa;font-size:13px">Checking Firestore...</span>
+<section class="section container">
+    <div class="section-heading">
+        <div>
+            <p>Editor's selection</p>
+            <h2>Featured Article</h2>
+        </div>
     </div>
 
-    <div style="display:flex;gap:10px;margin-top:15px;flex-wrap:wrap;">
-      <button id="testFirestoreButton" class="btn btn-primary" type="button">Test Firestore</button>
-      <span id="testResult" style="display:flex;align-items:center;color:#666;font-size:12px;"></span>
+    <div class="featured" id="featuredArticle">
+        <div class="featured-image">
+            <div class="image-word">Ideas<br>In Words.</div>
+        </div>
+        <div class="featured-content">
+            <span class="category">Welcome</span>
+            <h3>A platform for ideas and expression</h3>
+            <p>
+                ARTICLE brings together student perspectives, opinions
+                and creative writing in one editorial space.
+            </p>
+            <div class="meta">Student Editorial Platform</div>
+        </div>
     </div>
-  </div>
-
-  <div class="panel">
-    <h3>Database Collections</h3>
-    <p style="color:#777;font-size:13px;line-height:1.7;">
-      Collections are created automatically when the first document is saved.
-      You do not need to create them manually.
-    </p>
-  </div>
 </section>
 
-<!-- UPDATES -->
-<section id="updates" class="page">
-  <div class="page-head">
-    <div><h1>College Updates</h1><p>Manage campus announcements.</p></div>
-    <button class="btn btn-primary add-button" data-type="updates" type="button">+ Add Update</button>
-  </div>
-  <div class="panel"><div id="updatesTable"></div></div>
+<section class="section container" id="latest">
+    <div class="section-heading">
+        <div>
+            <p>Read and explore</p>
+            <h2>Latest Articles</h2>
+        </div>
+        <span class="status-line" id="articleCount">Loading articles...</span>
+    </div>
+
+    <div class="category-list" id="categoryFilters">
+        <button class="category-btn active" data-category="All">All</button>
+        <button class="category-btn" data-category="Politics">Politics</button>
+        <button class="category-btn" data-category="Society">Society</button>
+        <button class="category-btn" data-category="History">History</button>
+        <button class="category-btn" data-category="Culture">Culture</button>
+        <button class="category-btn" data-category="Campus">Campus</button>
+        <button class="category-btn" data-category="Education">Education</button>
+    </div>
+
+    <div class="article-grid" id="articleGrid">
+        <div class="empty-state">Connecting to the article collection...</div>
+    </div>
 </section>
 
-<!-- CALENDAR -->
-<section id="calendar" class="page">
-  <div class="page-head">
-    <div><h1>Academic Calendar</h1><p>Manage academic events and dates.</p></div>
-    <button class="btn btn-primary add-button" data-type="calendar" type="button">+ Add Event</button>
-  </div>
-  <div class="panel"><div id="calendarTable"></div></div>
+<section class="section container" id="archive">
+    <div class="section-heading">
+        <div>
+            <p>Explore previous publications</p>
+            <h2>Monthly Archive</h2>
+        </div>
+    </div>
+
+    <div class="archive-list" id="archiveList">
+        <div class="empty-state">Loading archive...</div>
+    </div>
 </section>
 
-<!-- PYQ -->
-<section id="pyq" class="page">
-  <div class="page-head">
-    <div><h1>Previous Year Questions</h1><p>Department and semester-wise PYQ management, grouped by year.</p></div>
-    <button class="btn btn-primary add-button" data-type="pyq" type="button">+ Add PYQ</button>
-  </div>
-  <div class="panel"><div id="pyqTable"></div></div>
-</section>
+<section class="submit-area" id="submit">
+    <div class="container">
+        <div class="section-heading">
+            <div>
+                <p>Your voice matters</p>
+                <h2>Submit an Article</h2>
+            </div>
+        </div>
 
-<!-- MATERIALS -->
-<section id="materials" class="page">
-  <div class="page-head">
-    <div><h1>Study Materials</h1><p>Manage study materials.</p></div>
-    <button class="btn btn-primary add-button" data-type="materials" type="button">+ Add Material</button>
-  </div>
-  <div class="panel"><div id="materialsTable"></div></div>
-</section>
+        <div class="submit-layout">
+            <div class="submit-info">
+                <h3>Have an idea worth sharing?</h3>
+                <p>
+                    Share your thoughts, research, opinions and creative
+                    writing with the student community.
+                </p>
+                <p>
+                    Every submission will be reviewed before publication.
+                    Once approved, your article will appear on this platform.
+                </p>
+                <div class="window-note" id="submissionWindow">
+                    Submission window: 1st–5th of every month.
+                </div>
+            </div>
 
-<!-- NOTICES -->
-<section id="notices" class="page">
-  <div class="page-head">
-    <div><h1>Important Notices</h1><p>Manage important announcements.</p></div>
-    <button class="btn btn-primary add-button" data-type="notices" type="button">+ Add Notice</button>
-  </div>
-  <div class="panel"><div id="noticesTable"></div></div>
-</section>
+            <form class="submit-form" id="articleForm">
+                <div class="form-grid">
 
-<!-- DWD -->
-<section id="dwd" class="page">
-  <div class="page-head">
-    <div><h1>DWD</h1><p>Manage downloadable resources.</p></div>
-    <button class="btn btn-primary add-button" data-type="dwd" type="button">+ Add File</button>
-  </div>
-  <div class="panel"><div id="dwdTable"></div></div>
-</section>
+                    <div class="field">
+                        <label for="author">Your Name</label>
+                        <input id="author" maxlength="70" required placeholder="Enter your name">
+                    </div>
 
-<!-- ABOUT -->
-<section id="about" class="page">
-  <div class="page-head">
-    <div><h1>About SFI Unit</h1><p>Manage unit introduction.</p></div>
-    <button class="btn btn-primary add-button" data-type="about" type="button">+ Add / Update</button>
-  </div>
-  <div class="panel"><div id="aboutTable"></div></div>
-</section>
+                    <div class="field">
+                        <label for="department">Department</label>
+                        <input id="department" maxlength="100" required placeholder="Your department">
+                    </div>
 
-<!-- MEMBERS -->
-<section id="members" class="page">
-  <div class="page-head">
-    <div><h1>Unit Members</h1><p>Manage SFI GASCT unit members.</p></div>
-    <button class="btn btn-primary add-button" data-type="members" type="button">+ Add Member</button>
-  </div>
-  <div class="panel"><div id="membersTable"></div></div>
-</section>
+                    <div class="field">
+                        <label for="semester">Semester</label>
+                        <select id="semester" required>
+                            <option value="">Select semester</option>
+                            <option>Semester 1</option>
+                            <option>Semester 2</option>
+                            <option>Semester 3</option>
+                            <option>Semester 4</option>
+                            <option>Semester 5</option>
+                            <option>Semester 6</option>
+                            <option>Semester 7</option>
+                            <option>Semester 8</option>
+                            <option>Semester 9</option>
+                            <option>Semester 10</option>
+                        </select>
+                    </div>
 
-<!-- ACTIVITIES -->
-<section id="activities" class="page">
-  <div class="page-head">
-    <div><h1>Activities</h1><p>Manage SFI unit activities.</p></div>
-    <button class="btn btn-primary add-button" data-type="activities" type="button">+ Add Activity</button>
-  </div>
-  <div class="panel"><div id="activitiesTable"></div></div>
-</section>
+                    <div class="field">
+                        <label for="category">Category</label>
+                        <select id="category" required>
+                            <option value="">Select category</option>
+                            <option>Politics</option>
+                            <option>Society</option>
+                            <option>History</option>
+                            <option>Culture</option>
+                            <option>Campus</option>
+                            <option>Education</option>
+                        </select>
+                    </div>
 
-<!-- GALLERY -->
-<section id="gallery" class="page">
-  <div class="page-head">
-    <div><h1>Gallery</h1><p>Manage gallery images using image URLs.</p></div>
-    <button class="btn btn-primary add-button" data-type="gallery" type="button">+ Add Image</button>
-  </div>
-  <div class="panel"><div id="galleryTable"></div></div>
-</section>
+                    <div class="field full">
+                        <label for="title">Article Title</label>
+                        <input id="title" maxlength="150" required placeholder="Give your article a title">
+                    </div>
 
-<!-- MAGAZINE -->
-<section id="magazine" class="page">
-  <div class="page-head">
-    <div><h1>Magazine Editions</h1><p>Manage magazine covers and digital copies.</p></div>
-    <button class="btn btn-primary add-button" data-type="magazine" type="button">+ Add Edition</button>
-  </div>
-  <div class="panel"><div id="magazineTable"></div></div>
-</section>
+                    <div class="field full">
+                        <label for="summary">Short Summary</label>
+                        <textarea id="summary" maxlength="500" required placeholder="Write a short introduction to your article..." style="min-height:90px"></textarea>
+                    </div>
 
-<!-- STUDENT ARTICLES -->
-<section id="articles" class="page">
-  <div class="page-head">
-    <div><h1>Student Articles</h1><p>Review submissions. Press Approve to publish an article on the Article website.</p></div>
-  </div>
-  <div class="panel"><div id="articlesTable"></div></div>
-</section>
+                    <div class="field full">
+                        <label for="content">Full Article</label>
+                        <textarea id="content" maxlength="20000" required placeholder="Write your complete article here..."></textarea>
+                    </div>
 
+                    <div class="field full">
+                        <label for="image">Image (optional)</label>
+                        <input id="image" type="file" accept="image/*">
+                        <img id="imgPreview" class="img-preview" alt="">
+                    </div>
+
+                </div>
+
+                <button class="submit-btn" id="submitButton" type="submit">
+                    Submit for Review
+                </button>
+                <div class="form-message" id="formMessage" role="status"></div>
+            </form>
+        </div>
+    </div>
+</section>
 </main>
-</div>
 
-<!-- FORM MODAL -->
-<div id="modal" class="modal">
-  <div class="modal-box">
-    <div class="modal-head">
-      <h2 id="modalTitle">Add Entry</h2>
-      <button class="close" id="closeModalButton" type="button">×</button>
+<footer>
+    <div class="container">
+        Powered by <strong>SFI GASCT UC</strong>
     </div>
+</footer>
 
-    <form id="dataForm" novalidate>
-      <div id="formFields" class="form-grid"></div>
-      <div style="display:flex;gap:10px;margin-top:20px;">
-        <button id="saveButton" type="submit" class="btn btn-primary">Save</button>
-        <button type="button" class="btn" id="cancelButton">Cancel</button>
-      </div>
-    </form>
-  </div>
+<div class="reader" id="reader">
+    <div class="reader-inner">
+        <button class="reader-close" id="readerClose">← BACK TO ARTICLES</button>
+        <div class="category" id="readerCategory"></div>
+        <h1 id="readerTitle"></h1>
+        <div class="meta" id="readerMeta"></div>
+        <img id="readerImage" class="reader-img" alt="">
+        <p class="reader-summary" id="readerSummary"></p>
+        <div class="reader-body" id="readerBody"></div>
+    </div>
 </div>
 
-<div id="toast" class="toast"></div>
-
-
-<!-- ================= FIREBASE ================= -->
 <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
-
+/* Firestore Lite = plain HTTPS requests (works on networks that block streaming) */
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  onAuthStateChanged,
-  signOut
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    where,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js";
 
-import {
-  getFirestore,
-  collection,
-  addDoc,
-  getDocs,
-  doc,
-  updateDoc,
-  deleteDoc,
-  serverTimestamp
-}
-from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore-lite.js";
-
-
-/* =====================================================
-   FIREBASE CONFIG
-===================================================== */
-
+/* FIREBASE CONFIGURATION (same project as the Admin site) */
 const firebaseConfig = {
-  apiKey: "AIzaSyDQdds-_wrmzMn244auQ0sDcW7e6nI-ck0",
-  authDomain: "sfi-gasct.firebaseapp.com",
-  projectId: "sfi-gasct",
-  storageBucket: "sfi-gasct.firebasestorage.app",
-  messagingSenderId: "650993054573",
-  appId: "1:650993054573:web:d255e11deb46f453856064"
+    apiKey: "AIzaSyDQdds-_wrmzMn244auQ0sDcW7e6nI-ck0",
+    authDomain: "sfi-gasct.firebaseapp.com",
+    projectId: "sfi-gasct",
+    storageBucket: "sfi-gasct.firebasestorage.app",
+    messagingSenderId: "650993054573",
+    appId: "1:650993054573:web:d255e11deb46f453856064"
 };
-
-
-/* =====================================================
-   INITIALIZE FIREBASE
-===================================================== */
 
 const app = initializeApp(firebaseConfig);
 
-const auth = getAuth(app);
-
-/*
-  FIRESTORE LITE
-  Uses plain HTTPS (REST) requests, no streaming connection.
-  Works on networks that block the normal Firestore stream.
-*/
-
-/* Your Firestore database ID is "default" (not "(default)") */
+/* Database ID is "default" */
 const db = getFirestore(app, "default");
 
+/* Same collection the Admin dashboard reads (Pending Articles) */
+const articleCollection = collection(db, "student_articles");
 
-/* =====================================================
-   COLLECTIONS
-===================================================== */
+let articles = [];
+let activeCategory = "All";
 
-const collections = {
-  updates: "college_updates",
-  calendar: "academic_calendar",
-  pyq: "pyq",
-  materials: "study_materials",
-  notices: "important_notices",
-  dwd: "dwd",
-  about: "sfi_unit_about",
-  members: "sfi_unit_members",
-  activities: "sfi_unit_activities",
-  gallery: "sfi_unit_gallery",
-  magazine: "magazine_editions",
-  articles: "student_articles"
-};
+const articleGrid = document.getElementById("articleGrid");
+const archiveList = document.getElementById("archiveList");
+const articleCount = document.getElementById("articleCount");
+const form = document.getElementById("articleForm");
+const formMessage = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitButton");
 
+/* IMAGE HELPERS */
+function compressImage(file){
+    return new Promise((resolve,reject)=>{
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("read"));
+        reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error("image"));
+            img.onload = () => {
+                let max = 1000, q = 0.75, data;
+                do{
+                    const s = Math.min(1, max / Math.max(img.width, img.height));
+                    const c = document.createElement("canvas");
+                    c.width = Math.round(img.width * s);
+                    c.height = Math.round(img.height * s);
+                    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+                    data = c.toDataURL("image/jpeg", q);
+                    max *= 0.8; q -= 0.08;
+                }while(data.length > 600000 && q > 0.3);
+                resolve(data);
+            };
+            img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+    });
+}
 
-/* =====================================================
-   FORM DEFINITIONS
-   [fieldName, label, inputType, required]
-===================================================== */
+function setImage(box, src){
+    if(!src) return;
+    box.classList.add("has-img");
+    box.replaceChildren();
+    const i = document.createElement("img");
+    i.src = src;
+    i.alt = "";
+    box.appendChild(i);
+}
 
-const formDefinitions = {
+const imageInput = document.getElementById("image");
+const imgPreview = document.getElementById("imgPreview");
+imageInput.addEventListener("change", () => {
+    const file = imageInput.files[0];
+    if(file){
+        imgPreview.src = URL.createObjectURL(file);
+        imgPreview.style.display = "block";
+    }else{
+        imgPreview.style.display = "none";
+    }
+});
 
-  updates: [
-    ["title","Title","text",true],
-    ["description","Description","textarea",true],
-    ["date","Date","date",true],
-    ["imageURL","Image URL","url",false],
-    ["pdfURL","PDF / Link URL","url",false]
-  ],
+/* DATE HELPERS */
+function getPublishedDate(value){
+    if(!value) return null;
 
-  calendar: [
-    ["academicYear","Academic Year","text",true],
-    ["event","Event","text",true],
-    ["date","Date","date",true],
-    ["description","Description","textarea",false],
-    ["pdfURL","PDF URL","url",false]
-  ],
+    if(typeof value.toDate === "function"){
+        return value.toDate();
+    }
 
-  pyq: [
-    ["department","Department","department",true],
-    ["semester","Semester","semester",true],
-    ["subject","Subject","text",true],
-    ["year","Year","number",true],
-    ["pdfURL","Question Paper URL","url",true]
-  ],
+    if(typeof value.seconds === "number"){
+        return new Date(value.seconds * 1000);
+    }
 
-  materials: [
-    ["department","Department","department",true],
-    ["semester","Semester","semester",true],
-    ["subject","Subject","text",true],
-    ["title","Title","text",true],
-    ["description","Description","textarea",false],
-    ["fileURL","Material URL","url",true]
-  ],
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? null : date;
+}
 
-  notices: [
-    ["title","Title","text",true],
-    ["content","Notice Content","textarea",true],
-    ["date","Date","date",true],
-    ["pdfURL","PDF / Link URL","url",false],
-    ["pinned","Pinned / Important","checkbox",false]
-  ],
+function formatDate(value){
+    const date = getPublishedDate(value);
+    if(!date) return "Recently published";
 
-  dwd: [
-    ["name","File Name","text",true],
-    ["category","Category","text",true],
-    ["description","Description","textarea",false],
-    ["fileURL","Download URL","url",true],
-    ["date","Date","date",true]
-  ],
+    return date.toLocaleDateString("en-IN", {
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+    });
+}
 
-  about: [
-    ["title","Title","text",true],
-    ["content","About Content","textarea",true]
-  ],
+function getMonthKey(value){
+    const date = getPublishedDate(value);
+    if(!date) return "Undated";
 
-  members: [
-    ["name","Member Name","text",true],
-    ["position","Position","text",true],
-    ["course","Course / Department","text",false],
-    ["imageURL","Image URL","url",false],
-    ["order","Display Order","number",false]
-  ],
+    return date.toLocaleDateString("en-IN", {
+        month:"long",
+        year:"numeric"
+    });
+}
 
-  activities: [
-    ["title","Activity Title","text",true],
-    ["description","Description","textarea",true],
-    ["date","Date","date",true],
-    ["imageURL","Image URL","url",false],
-    ["linkURL","More Info URL","url",false]
-  ],
+function escapeText(value){
+    return String(value ?? "");
+}
 
-  gallery: [
-    ["title","Title","text",true],
-    ["imageURL","Image URL","url",true],
-    ["caption","Caption","text",false],
-    ["date","Date","date",false]
-  ],
+/* LOAD ONLY APPROVED (published) ARTICLES */
+async function loadArticles(){
 
-  magazine: [
-    ["title","Magazine Title","text",true],
-    ["year","Year","number",true],
-    ["volume","Volume","text",false],
-    ["description","Description","textarea",false],
-    ["coverURL","Cover Image URL","url",true],
-    ["pdfURL","Digital Copy PDF URL","url",true],
-    ["featured","Featured Issue","checkbox",false]
-  ],
-
-  articles: [
-    ["title","Article Title","text",true],
-    ["author","Author","text",true],
-    ["category","Category","text",true],
-    ["status","Status","status",true],
-    ["department","Department","text",false],
-    ["semester","Semester","text",false],
-    ["summary","Short Summary","textarea",true],
-    ["content","Full Article","textarea",true]
-  ]
-
-};
-
-
-/* =====================================================
-   STATE
-===================================================== */
-
-let currentType = null;
-let currentCollection = null;
-let editingId = null;
-let editingData = {};
-
-
-/* =====================================================
-   DOM
-===================================================== */
-
-const loading = document.getElementById("loading");
-const loginPage = document.getElementById("loginPage");
-const appElement = document.getElementById("app");
-const loginForm = document.getElementById("loginForm");
-const dataForm = document.getElementById("dataForm");
-const modal = document.getElementById("modal");
-const formFields = document.getElementById("formFields");
-const modalTitle = document.getElementById("modalTitle");
-const saveButton = document.getElementById("saveButton");
-const firebaseStatus = document.getElementById("firebaseStatus");
-const statusDot = document.getElementById("statusDot");
-const testResult = document.getElementById("testResult");
-
-
-/* =====================================================
-   FIRESTORE TIMEOUT
-===================================================== */
-
-function withTimeout(promise, milliseconds = 20000){
-
-  return Promise.race([
-
-    promise,
-
-    new Promise((_, reject) => {
-
-      setTimeout(() => {
-
-        const error = new Error(
-          "Firestore connection timeout. Check Firestore Database, Rules and network."
+    try{
+        const publishedQuery = query(
+            articleCollection,
+            where("status", "==", "published")
         );
 
-        error.code = "firestore-timeout";
+        const snapshot = await getDocs(publishedQuery);
 
-        reject(error);
+        articles = snapshot.docs.map(documentSnapshot => ({
+            id: documentSnapshot.id,
+            ...documentSnapshot.data()
+        }));
 
-      }, milliseconds);
+        articles.sort((a,b) => {
+            const dateA = getPublishedDate(a.publishedAt)?.getTime() || 0;
+            const dateB = getPublishedDate(b.publishedAt)?.getTime() || 0;
+            return dateB - dateA;
+        });
 
-    })
+        renderArticles();
+        renderArchive();
+        renderFeatured();
 
-  ]);
+    }catch(error){
+        console.error("Article loading error:", error);
 
+        if(!articles.length){
+            articleGrid.innerHTML =
+                '<div class="empty-state">Articles could not be loaded right now. Please try again later.</div>';
+            articleCount.textContent = "Unable to load";
+        }
+    }
 }
 
+/* CREATE ARTICLE CARD SAFELY */
+function createArticleCard(article){
+    const card = document.createElement("article");
+    card.className = "article-card";
 
-/* =====================================================
-   FIREBASE STATUS
-===================================================== */
+    const top = document.createElement("div");
+    top.className = "card-top";
+    top.textContent = article.category || "ARTICLE";
+    setImage(top, article.image);
 
-function setFirebaseStatus(type, message){
+    const content = document.createElement("div");
+    content.className = "card-content";
 
-  firebaseStatus.textContent = message;
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = article.category || "Article";
 
-  statusDot.className = "status-dot " + type;
+    const title = document.createElement("h3");
+    title.textContent = escapeText(article.title);
 
+    const summary = document.createElement("p");
+    summary.textContent = escapeText(article.summary);
+
+    content.append(category, title, summary);
+
+    const footer = document.createElement("div");
+    footer.className = "card-footer";
+
+    const date = document.createElement("span");
+    date.textContent = formatDate(article.publishedAt);
+
+    const read = document.createElement("button");
+    read.type = "button";
+    read.textContent = "READ ARTICLE →";
+    read.addEventListener("click", () => openReader(article));
+
+    footer.append(date, read);
+    card.append(top, content, footer);
+
+    return card;
 }
 
-
-/* =====================================================
-   LOGIN
-===================================================== */
-
-loginForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if(!email || !password){
-    showToast("Enter email and password.");
-    return;
-  }
-
-  const button = document.getElementById("loginButton");
-
-  button.disabled = true;
-  button.textContent = "Signing in...";
-
-  try{
-
-    await withTimeout(
-      signInWithEmailAndPassword(auth, email, password),
-      20000
-    );
-
-    showToast("Login successful.");
-
-  }
-
-  catch(error){
-
-    console.error("LOGIN ERROR:", error);
-
-    showToast(friendlyError(error));
-
-  }
-
-  finally{
-
-    button.disabled = false;
-    button.textContent = "Sign In";
-
-  }
-
-});
-
-
-/* =====================================================
-   AUTH STATE
-===================================================== */
-
-onAuthStateChanged(auth, async (user) => {
-
-  loading.style.display = "none";
-
-  if(user){
-
-    loginPage.style.display = "none";
-    appElement.style.display = "block";
-
-    setFirebaseStatus("yellow", "Checking Firestore connection...");
-
-    loadAll();
-
-  }
-
-  else{
-
-    loginPage.style.display = "flex";
-    appElement.style.display = "none";
-
-    setFirebaseStatus("", "Not connected");
-
-  }
-
-});
-
-
-/* =====================================================
-   LOGOUT
-===================================================== */
-
-document.getElementById("logoutButton").addEventListener("click", async () => {
-
-  try{
-    await signOut(auth);
-  }
-  catch(error){
-    showToast(friendlyError(error));
-  }
-
-});
-
-
-/* =====================================================
-   NAVIGATION
-===================================================== */
-
-document.querySelectorAll(".nav-btn").forEach(button => {
-
-  button.addEventListener("click", () => {
-
-    const id = button.dataset.page;
-
-    document.querySelectorAll(".page").forEach(page => {
-      page.classList.remove("active");
-    });
-
-    const target = document.getElementById(id);
-
-    if(target){
-      target.classList.add("active");
-    }
-
-    document.querySelectorAll(".nav-btn").forEach(btn => {
-      btn.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-  });
-
-});
-
-
-/* =====================================================
-   ADD BUTTONS
-===================================================== */
-
-document.querySelectorAll(".add-button").forEach(button => {
-
-  button.addEventListener("click", () => {
-    openForm(button.dataset.type);
-  });
-
-});
-
-
-/* =====================================================
-   TEST FIRESTORE BUTTON
-===================================================== */
-
-document.getElementById("testFirestoreButton")
-.addEventListener("click", testFirestore);
-
-
-async function testFirestore(){
-
-  const button = document.getElementById("testFirestoreButton");
-
-  button.disabled = true;
-  button.textContent = "Testing...";
-
-  testResult.textContent = "";
-
-  setFirebaseStatus("yellow", "Testing Firestore...");
-
-  try{
-
-    const snapshot = await withTimeout(
-      getDocs(collection(db, "college_updates")),
-      20000
-    );
-
-    console.log("FIRESTORE TEST SUCCESS:", snapshot.size);
-
-    setFirebaseStatus("green", "Firestore connected successfully.");
-
-    testResult.textContent = "Connection OK";
-
-    showToast("Firestore connection successful.");
-
-  }
-
-  catch(error){
-
-    console.error("FIRESTORE TEST ERROR:", error);
-
-    setFirebaseStatus("red", friendlyError(error));
-
-    testResult.textContent = "Connection failed";
-
-    showToast(friendlyError(error));
-
-  }
-
-  finally{
-
-    button.disabled = false;
-    button.textContent = "Test Firestore";
-
-  }
-
-}
-
-
-/* =====================================================
-   DEPARTMENT / SEMESTER SELECTS
-===================================================== */
-
-function departmentHTML(name, value = ""){
-
-  const items = ["B.Com", "Sociology", "English", "IMA Politics"];
-
-  let html = `<select name="${name}" required>
-    <option value="">Select Department</option>`;
-
-  items.forEach(item => {
-    html += `<option value="${item}" ${value === item ? "selected" : ""}>${item}</option>`;
-  });
-
-  html += `</select>`;
-
-  return html;
-
-}
-
-
-function semesterHTML(name, value = ""){
-
-  let html = `<select name="${name}" required>
-    <option value="">Select Semester</option>`;
-
-  for(let i = 1; i <= 10; i++){
-
-    html += `<option value="${i}" ${String(value) === String(i) ? "selected" : ""}>Semester ${i}</option>`;
-
-  }
-
-  html += `</select>`;
-
-  return html;
-
-}
-
-
-/* =====================================================
-   OPEN FORM
-===================================================== */
-
-function openForm(type, id = null, data = {}){
-
-  currentType = type;
-  currentCollection = collections[type];
-  editingId = id;
-  editingData = data || {};
-
-  modalTitle.textContent = id ? "Edit Entry" : "Add Entry";
-
-  let html = "";
-
-  formDefinitions[type].forEach(([name, label, inputType, required]) => {
-
-    if(inputType === "textarea"){
-
-      html += `
-        <div class="field full">
-          <label>${label}${required ? " *" : ""}</label>
-          <textarea
-            name="${name}"
-            ${required ? "required" : ""}
-            placeholder="${label}"
-          >${escapeHTML(data[name] ?? "")}</textarea>
-        </div>`;
-
-    }
-
-    else if(inputType === "checkbox"){
-
-      html += `
-        <div class="field">
-          <label>${label}</label>
-          <div style="padding:13px;background:#08080a;border:1px solid var(--border);border-radius:12px;">
-            <input type="checkbox" name="${name}" ${data[name] ? "checked" : ""}>
-          </div>
-        </div>`;
-
-    }
-
-    else if(inputType === "status"){
-
-      const current = data[name] || "pending";
-
-      html += `
-        <div class="field">
-          <label>${label} *</label>
-          <select name="${name}" required>
-            <option value="pending" ${current === "pending" ? "selected" : ""}>Pending (not visible)</option>
-            <option value="published" ${current === "published" ? "selected" : ""}>Published (visible)</option>
-            <option value="rejected" ${current === "rejected" ? "selected" : ""}>Rejected (not visible)</option>
-          </select>
-        </div>`;
-
-    }
-
-    else if(inputType === "department"){
-
-      html += `
-        <div class="field">
-          <label>${label} *</label>
-          ${departmentHTML(name, data[name] || "")}
-        </div>`;
-
-    }
-
-    else if(inputType === "semester"){
-
-      html += `
-        <div class="field">
-          <label>${label} *</label>
-          ${semesterHTML(name, data[name] || "")}
-        </div>`;
-
-    }
-
-    else{
-
-      html += `
-        <div class="field">
-          <label>${label}${required ? " *" : ""}</label>
-          <input
-            name="${name}"
-            type="${inputType}"
-            value="${escapeAttr(data[name] ?? "")}"
-            ${required ? "required" : ""}
-            placeholder="${label}"
-          >
-        </div>`;
-
-    }
-
-  });
-
-  formFields.innerHTML = html;
-
-  modal.classList.add("show");
-
-}
-
-
-/* =====================================================
-   CLOSE MODAL
-===================================================== */
-
-function closeModal(){
-
-  modal.classList.remove("show");
-
-  dataForm.reset();
-
-  formFields.innerHTML = "";
-
-  currentType = null;
-  currentCollection = null;
-  editingId = null;
-  editingData = {};
-
-}
-
-document.getElementById("closeModalButton").addEventListener("click", closeModal);
-document.getElementById("cancelButton").addEventListener("click", closeModal);
-
-
-/* =====================================================
-   SAVE
-===================================================== */
-
-dataForm.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  console.log("SAVE BUTTON CLICKED");
-
-  if(!currentType || !currentCollection){
-
-    showToast("Form session expired. Please open the form again.");
-
-    return;
-
-  }
-
-  const typeAtStart = currentType;
-  const collectionAtStart = currentCollection;
-  const editingIdAtStart = editingId;
-
-  const data = {};
-
-  try{
-
-    /* Collect form data */
-
-    formDefinitions[typeAtStart].forEach(([name, label, inputType, required]) => {
-
-      if(inputType === "checkbox"){
-
-        const checkbox = dataForm.querySelector(`[name="${name}"]`);
-
-        data[name] = checkbox ? checkbox.checked : false;
-
+/* RENDER LATEST ARTICLES */
+function renderArticles(){
+    articleGrid.replaceChildren();
+
+    const filtered = activeCategory === "All"
+        ? articles
+        : articles.filter(article =>
+            String(article.category || "").toLowerCase() === activeCategory.toLowerCase()
+        );
+
+    articleCount.textContent = `${filtered.length} ARTICLES`;
+
+    if(filtered.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = articles.length === 0
+            ? "No published articles yet. Be the first to contribute."
+            : "No articles found in this category.";
+        articleGrid.appendChild(empty);
         return;
+    }
 
-      }
+    filtered.forEach(article => {
+        articleGrid.appendChild(createArticleCard(article));
+    });
+}
 
-      const element = dataForm.querySelector(`[name="${name}"]`);
+/* FEATURED ARTICLE (latest published) */
+function renderFeatured(){
+    const featured = articles[0];
+    const container = document.getElementById("featuredArticle");
 
-      const value = element ? element.value.trim() : "";
+    if(!featured) return;
 
-      if(required && !value){
+    container.replaceChildren();
 
-        showToast(`${label} is required.`);
+    const image = document.createElement("div");
+    image.className = "featured-image";
 
-        element?.focus();
+    const imageWord = document.createElement("div");
+    imageWord.className = "image-word";
+    imageWord.textContent = featured.category || "Ideas";
+    image.appendChild(imageWord);
+    setImage(image, featured.image);
 
-        throw new Error("Required field missing");
+    const content = document.createElement("div");
+    content.className = "featured-content";
 
-      }
+    const category = document.createElement("span");
+    category.className = "category";
+    category.textContent = featured.category || "Article";
 
-      data[name] = value;
+    const title = document.createElement("h3");
+    title.textContent = escapeText(featured.title);
 
+    const summary = document.createElement("p");
+    summary.textContent = escapeText(featured.summary);
+
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    meta.textContent = `${escapeText(featured.author || "Student")} • ${formatDate(featured.publishedAt)}`;
+
+    const button = document.createElement("button");
+    button.className = "read-btn";
+    button.textContent = "READ ARTICLE";
+    button.addEventListener("click", () => openReader(featured));
+
+    content.append(category, title, summary, meta, button);
+    container.append(image, content);
+}
+
+/* MONTHLY ARCHIVE - AUTOMATIC */
+function renderArchive(){
+    archiveList.replaceChildren();
+
+    const groups = {};
+
+    articles.forEach(article => {
+        const key = getMonthKey(article.publishedAt);
+
+        if(!groups[key]) groups[key] = [];
+        groups[key].push(article);
     });
 
-    if(typeAtStart === "articles" && data.status === "published" && !editingData.publishedAt){
-      data.publishedAt = serverTimestamp();
+    const months = Object.keys(groups);
+
+    if(months.length === 0){
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "Published articles will automatically appear here, organised by month.";
+        archiveList.appendChild(empty);
+        return;
     }
 
-    saveButton.disabled = true;
+    months.forEach(month => {
+        const box = document.createElement("div");
+        box.className = "archive-month";
 
-    saveButton.textContent = editingIdAtStart ? "Updating..." : "Saving...";
+        const heading = document.createElement("h3");
+        heading.textContent = month;
 
+        const count = document.createElement("p");
+        count.textContent = `${groups[month].length} published article(s)`;
 
-    /* ADD */
+        box.append(heading, count);
 
-    if(!editingIdAtStart){
+        groups[month].forEach(article => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = article.title || "Untitled article";
+            button.addEventListener("click", () => openReader(article));
+            box.appendChild(button);
+        });
 
-      data.createdAt = serverTimestamp();
-
-      console.log("ADDING DOCUMENT:", collectionAtStart, data);
-
-      const result = await withTimeout(
-        addDoc(collection(db, collectionAtStart), data),
-        20000
-      );
-
-      console.log("DOCUMENT CREATED:", result.id);
-
-      showToast("Saved successfully.");
-
-    }
-
-    /* UPDATE */
-
-    else{
-
-      console.log("UPDATING DOCUMENT:", collectionAtStart, editingIdAtStart);
-
-      await withTimeout(
-        updateDoc(doc(db, collectionAtStart, editingIdAtStart), data),
-        20000
-      );
-
-      showToast("Updated successfully.");
-
-    }
-
-    setFirebaseStatus("green", "Firestore connected successfully.");
-
-    closeModal();
-
-    /* closeModal() clears currentCollection, so use the saved name */
-
-    await loadCollection(collectionAtStart);
-
-  }
-
-  catch(error){
-
-    console.error("FIRESTORE SAVE ERROR:", error);
-
-    if(error.message === "Required field missing"){
-      return;
-    }
-
-    setFirebaseStatus("red", friendlyError(error));
-
-    showToast("Save failed: " + friendlyError(error));
-
-  }
-
-  finally{
-
-    saveButton.disabled = false;
-    saveButton.textContent = "Save";
-
-  }
-
-});
-
-
-/* =====================================================
-   LOAD ALL
-===================================================== */
-
-async function loadAll(){
-
-  const names = Object.values(collections);
-
-  await Promise.allSettled(
-    names.map(name => loadCollection(name))
-  );
-
-}
-
-
-/* =====================================================
-   LOAD COLLECTION
-===================================================== */
-
-async function loadCollection(collectionName){
-
-  try{
-
-    const snapshot = await withTimeout(
-      getDocs(collection(db, collectionName)),
-      20000
-    );
-
-    const records = [];
-
-    snapshot.forEach(item => {
-      records.push({ id: item.id, ...item.data() });
+        archiveList.appendChild(box);
     });
-
-    renderCollection(collectionName, records);
-
-    updateCounts(collectionName, records.length);
-
-    if(collectionName === collections.articles){
-      renderPending(records);
-    }
-
-    setFirebaseStatus("green", "Firestore connected successfully.");
-
-    return records;
-
-  }
-
-  catch(error){
-
-    console.error("LOAD ERROR:", collectionName, error);
-
-    const targetType = Object.keys(collections)
-      .find(key => collections[key] === collectionName);
-
-    const target = targetType
-      ? document.getElementById(targetType + "Table")
-      : null;
-
-    if(target){
-
-      target.innerHTML = `
-        <div class="empty">
-          Unable to load data.
-          <br><br>
-          <span style="color:#ff7189;font-size:12px;">
-            ${escapeHTML(friendlyError(error))}
-          </span>
-        </div>`;
-
-    }
-
-    setFirebaseStatus("red", friendlyError(error));
-
-    return [];
-
-  }
-
 }
 
+/* ARTICLE READER */
+function openReader(article){
+    document.getElementById("readerCategory").textContent =
+        article.category || "Article";
 
-/* =====================================================
-   RENDER
-===================================================== */
+    document.getElementById("readerTitle").textContent =
+        escapeText(article.title);
 
-function renderCollection(collectionName, records){
+    document.getElementById("readerMeta").textContent =
+        `${escapeText(article.author || "Student")} • ${formatDate(article.publishedAt)}`;
 
-  const type = Object.keys(collections)
-    .find(key => collections[key] === collectionName);
+    document.getElementById("readerSummary").textContent =
+        escapeText(article.summary);
 
-  if(!type) return;
+    document.getElementById("readerBody").textContent =
+        escapeText(article.content);
 
-  const target = document.getElementById(type + "Table");
+    const ri = document.getElementById("readerImage");
+    if(article.image){ ri.src = article.image; ri.style.display = "block"; }
+    else{ ri.removeAttribute("src"); ri.style.display = "none"; }
 
-  if(!target) return;
-
-  if(!records.length){
-
-    target.innerHTML = `<div class="empty">No records found.</div>`;
-
-    return;
-
-  }
-
-  const columns = formDefinitions[type]
-    .slice(0, 4)
-    .map(item => item[0]);
-
-  /* PYQ: newest year first, then department, then semester */
-
-  let lastYear = null;
-  let lastDept = null;
-
-  if(type === "pyq"){
-
-    records = [...records].sort((a, b) =>
-      (Number(b.year) || 0) - (Number(a.year) || 0) ||
-      String(a.department).localeCompare(String(b.department)) ||
-      String(a.semester).localeCompare(String(b.semester), undefined, {numeric:true})
-    );
-
-  }
-
-  let html = `<div class="table-wrap"><table><thead><tr>`;
-
-  columns.forEach(column => {
-    html += `<th>${pretty(column)}</th>`;
-  });
-
-  html += `<th>Actions</th></tr></thead><tbody>`;
-
-  records.forEach(record => {
-
-    /* PYQ: year heading row */
-
-    if(type === "pyq" && record.year !== lastYear){
-
-      lastYear = record.year;
-      lastDept = null;
-
-      html += `
-        <tr>
-          <td class="year-row" colspan="${columns.length + 1}">
-            ${escapeHTML(String(record.year || "Other"))}
-          </td>
-        </tr>`;
-
-    }
-
-    /* PYQ: department heading row (inside each year) */
-
-    if(type === "pyq" && record.department !== lastDept){
-
-      lastDept = record.department;
-
-      html += `
-        <tr>
-          <td class="dept-row" colspan="${columns.length + 1}">
-            ${escapeHTML(String(record.department || "No Department"))}
-          </td>
-        </tr>`;
-
-    }
-
-    html += `<tr>`;
-
-    columns.forEach(column => {
-
-      let value = record[column] ?? "";
-
-      if(typeof value === "boolean"){
-        value = value ? "Yes" : "No";
-      }
-
-      value = String(value);
-
-      if(value.length > 65){
-        value = value.slice(0, 65) + "...";
-      }
-
-      html += `<td>${escapeHTML(value)}</td>`;
-
-    });
-
-    const safeData = encodeURIComponent(JSON.stringify(record));
-
-    html += `
-      <td>
-        <div class="actions">
-          ${
-            type === "articles" && record.status !== "published"
-            ? `<button class="btn btn-small btn-primary approve-btn" data-id="${escapeAttr(record.id)}" type="button">Approve</button>`
-            : ""
-          }
-          ${
-            type === "articles" && record.status === "pending"
-            ? `<button class="btn btn-small btn-danger reject-btn" data-id="${escapeAttr(record.id)}" type="button">Reject</button>`
-            : ""
-          }
-          <button
-            class="btn btn-small edit-btn"
-            data-type="${type}"
-            data-id="${escapeAttr(record.id)}"
-            data-data="${safeData}"
-            type="button"
-          >Edit</button>
-
-          <button
-            class="btn btn-small btn-danger delete-btn"
-            data-collection="${escapeAttr(collectionName)}"
-            data-id="${escapeAttr(record.id)}"
-            type="button"
-          >Delete</button>
-        </div>
-      </td>
-    </tr>`;
-
-  });
-
-  html += `</tbody></table></div>`;
-
-  target.innerHTML = html;
-
-
-  /* EDIT */
-
-  target.querySelectorAll(".edit-btn").forEach(button => {
-
-    button.addEventListener("click", () => {
-
-      try{
-
-        const data = JSON.parse(decodeURIComponent(button.dataset.data));
-
-        openForm(button.dataset.type, button.dataset.id, data);
-
-      }
-
-      catch(error){
-
-        console.error("EDIT DATA ERROR:", error);
-
-        showToast("Could not open this record.");
-
-      }
-
-    });
-
-  });
-
-
-  /* APPROVE / REJECT (articles) */
-
-  target.querySelectorAll(".approve-btn").forEach(button => {
-    button.addEventListener("click", () => setArticleStatus(button.dataset.id, "published", button));
-  });
-
-  target.querySelectorAll(".reject-btn").forEach(button => {
-    button.addEventListener("click", () => setArticleStatus(button.dataset.id, "rejected", button));
-  });
-
-
-  /* DELETE */
-
-  target.querySelectorAll(".delete-btn").forEach(button => {
-
-    button.addEventListener("click", async () => {
-
-      await deleteRecord(button.dataset.collection, button.dataset.id);
-
-    });
-
-  });
-
+    document.getElementById("reader").classList.add("show");
+    document.body.style.overflow = "hidden";
 }
 
-
-/* =====================================================
-   DELETE
-===================================================== */
-
-async function deleteRecord(collectionName, id){
-
-  const yes = confirm("Are you sure you want to delete this record?");
-
-  if(!yes) return;
-
-  try{
-
-    await withTimeout(
-      deleteDoc(doc(db, collectionName, id)),
-      20000
-    );
-
-    showToast("Deleted successfully.");
-
-    await loadCollection(collectionName);
-
-  }
-
-  catch(error){
-
-    console.error("DELETE ERROR:", error);
-
-    showToast("Delete failed: " + friendlyError(error));
-
-  }
-
+function closeReader(){
+    document.getElementById("reader").classList.remove("show");
+    document.body.style.overflow = "";
 }
 
-
-/* =====================================================
-   ARTICLES: PENDING LIST + APPROVE / REJECT
-===================================================== */
-
-async function setArticleStatus(id, status, button){
-
-  if(status === "rejected" && !confirm("Reject this article? It will not be published.")){
-    return;
-  }
-
-  if(button){
-    button.disabled = true;
-    button.textContent = status === "published" ? "Publishing..." : "Rejecting...";
-  }
-
-  try{
-
-    const update = { status };
-
-    if(status === "published"){
-      update.publishedAt = serverTimestamp();
-    }
-
-    await withTimeout(
-      updateDoc(doc(db, collections.articles, id), update),
-      20000
-    );
-
-    showToast(status === "published"
-      ? "Article approved and published."
-      : "Article rejected.");
-
-    await loadCollection(collections.articles);
-
-  }
-
-  catch(error){
-
-    console.error("ARTICLE STATUS ERROR:", error);
-
-    showToast("Failed: " + friendlyError(error));
-
-    if(button){
-      button.disabled = false;
-      button.textContent = status === "published" ? "Approve" : "Reject";
-    }
-
-  }
-
-}
-
-
-function renderPending(records){
-
-  const box = document.getElementById("pendingArticles");
-
-  const pending = records
-    .filter(r => r.status === "pending")
-    .sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
-
-  document.getElementById("countPending").textContent = pending.length;
-  document.getElementById("pendingBadge").textContent = pending.length;
-
-  if(!pending.length){
-
-    box.innerHTML = `<div class="empty">No pending articles. New student submissions will appear here.</div>`;
-
-    return;
-
-  }
-
-  box.innerHTML = pending.map(a => `
-    <div class="pending-item">
-      <h4>${escapeHTML(a.title || "Untitled")}</h4>
-      <div class="pending-meta">
-        ${escapeHTML(a.author || "Unknown")}
-        • ${escapeHTML(a.department || "-")}
-        • ${escapeHTML(a.semester || "-")}
-        • ${escapeHTML(a.category || "-")}
-      </div>
-      <div class="pending-summary">${escapeHTML(a.summary || "")}</div>
-      <details>
-        <summary>Read full article</summary>
-        <div class="pending-body">${escapeHTML(a.content || "")}</div>
-      </details>
-      <div class="actions">
-        <button class="btn btn-small btn-primary pending-approve" data-id="${escapeAttr(a.id)}" type="button">Approve &amp; Publish</button>
-        <button class="btn btn-small btn-danger pending-reject" data-id="${escapeAttr(a.id)}" type="button">Reject</button>
-      </div>
-    </div>
-  `).join("");
-
-  box.querySelectorAll(".pending-approve").forEach(button => {
-    button.addEventListener("click", () => setArticleStatus(button.dataset.id, "published", button));
-  });
-
-  box.querySelectorAll(".pending-reject").forEach(button => {
-    button.addEventListener("click", () => setArticleStatus(button.dataset.id, "rejected", button));
-  });
-
-}
-
-document.getElementById("refreshPending").addEventListener("click", () => {
-  loadCollection(collections.articles);
-});
-
-
-/* =====================================================
-   COUNTS
-===================================================== */
-
-function updateCounts(collectionName, count){
-
-  if(collectionName === collections.updates){
-    document.getElementById("countUpdates").textContent = count;
-  }
-
-  if(collectionName === collections.pyq){
-    document.getElementById("countPyq").textContent = count;
-  }
-
-  if(collectionName === collections.materials){
-    document.getElementById("countMaterials").textContent = count;
-  }
-
-  if(collectionName === collections.magazine){
-    document.getElementById("countMagazine").textContent = count;
-  }
-
-}
-
-
-/* =====================================================
-   HELPERS
-===================================================== */
-
-function pretty(text){
-
-  return text
-    .replace(/([A-Z])/g, " $1")
-    .replace(/^./, char => char.toUpperCase());
-
-}
-
-function escapeHTML(value){
-
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-
-}
-
-function escapeAttr(value){
-  return escapeHTML(value);
-}
-
-
-/* =====================================================
-   TOAST
-===================================================== */
-
-function showToast(message){
-
-  const toast = document.getElementById("toast");
-
-  toast.textContent = message;
-
-  toast.classList.add("show");
-
-  clearTimeout(window.toastTimer);
-
-  window.toastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 5000);
-
-}
-
-
-/* =====================================================
-   FRIENDLY FIREBASE ERROR
-===================================================== */
-
-function friendlyError(error){
-
-  const code = error?.code || "";
-  const message = error?.message || "";
-
-  const errors = {
-
-    "auth/invalid-credential": "Invalid email or password.",
-    "auth/user-not-found": "Admin account not found.",
-    "auth/wrong-password": "Wrong password.",
-    "auth/invalid-email": "Invalid email address.",
-    "auth/too-many-requests": "Too many attempts. Try again later.",
-    "auth/network-request-failed": "Network error. Check your internet connection.",
-    "permission-denied": "Permission denied. Check Firestore Rules.",
-    "failed-precondition": "Firestore is not ready. Check Firebase Console.",
-    "unavailable": "Firestore is temporarily unavailable.",
-    "not-found": "Firestore document was not found.",
-    "firestore-timeout": "Firestore connection timeout. Check Firestore Database, Rules and network."
-
-  };
-
-  if(errors[code]){
-    return errors[code];
-  }
-
-  if(message && message.toLowerCase().includes("timeout")){
-    return "Firestore connection timeout. Check Firestore Database, Rules and network.";
-  }
-
-  if(message){
-    return message;
-  }
-
-  return code || "Something went wrong.";
-
-}
-
-
-/* =====================================================
-   MODAL OUTSIDE CLICK + ESC
-===================================================== */
-
-modal.addEventListener("click", event => {
-
-  if(event.target === modal){
-    closeModal();
-  }
-
-});
+document.getElementById("readerClose").addEventListener("click", closeReader);
 
 document.addEventListener("keydown", event => {
-
-  if(event.key === "Escape" && modal.classList.contains("show")){
-    closeModal();
-  }
-
+    if(event.key === "Escape") closeReader();
 });
 
-</script>
+/* CATEGORY FILTER */
+document.querySelectorAll(".category-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".category-btn").forEach(item =>
+            item.classList.remove("active")
+        );
 
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderArticles();
+    });
+});
+
+/* SUBMISSION WINDOW
+   Change SUBMIT_FROM / SUBMIT_TO to limit submissions to certain days.
+   Now: open all month. For 1st-5th only, set SUBMIT_TO = 5. */
+const SUBMIT_FROM = 1;
+const SUBMIT_TO = 5;
+
+function isWindowOpen(){
+    const day = new Date().getDate();
+    return day >= SUBMIT_FROM && day <= SUBMIT_TO;
+}
+
+function checkSubmissionWindow(){
+    const note = document.getElementById("submissionWindow");
+
+    if(isWindowOpen()){
+        note.textContent = SUBMIT_TO >= 31
+            ? "Submissions are open. Your article will be reviewed before publication."
+            : `Submission window is open. You can submit your article until the ${SUBMIT_TO}th of this month.`;
+        submitButton.disabled = false;
+    }else{
+        note.textContent = `Submission window: ${SUBMIT_FROM}st–${SUBMIT_TO}th of every month. Please visit again during the next submission window.`;
+        submitButton.disabled = true;
+    }
+}
+
+/* SUBMIT TO FIRESTORE AS "pending" → appears in Admin dashboard */
+form.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    if(!isWindowOpen()){
+        formMessage.style.color = "#a32632";
+        formMessage.textContent =
+            "The submission window is currently closed. Please try again during the next window.";
+        return;
+    }
+
+    const author = document.getElementById("author").value.trim();
+    const department = document.getElementById("department").value.trim();
+    const semester = document.getElementById("semester").value;
+    const category = document.getElementById("category").value;
+    const title = document.getElementById("title").value.trim();
+    const summary = document.getElementById("summary").value.trim();
+    const content = document.getElementById("content").value.trim();
+
+    if(!author || !department || !semester || !category ||
+       !title || !summary || !content){
+        formMessage.style.color = "#a32632";
+        formMessage.textContent = "Please complete all fields.";
+        return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "SUBMITTING...";
+    formMessage.textContent = "";
+
+    try{
+        let image = "";
+        const file = imageInput.files[0];
+        if(file){ image = await compressImage(file); }
+
+        await addDoc(articleCollection, {
+            author,
+            department,
+            semester,
+            category,
+            title,
+            summary,
+            content,
+            image,
+            status: "pending",
+            submittedAt: serverTimestamp()
+        });
+
+        form.reset();
+        imgPreview.style.display = "none";
+
+        formMessage.style.color = "#26734d";
+        formMessage.textContent =
+            "Your article has been submitted successfully. It will appear on the website after admin review and approval.";
+
+    }catch(error){
+        console.error("Submission error:", error);
+
+        formMessage.style.color = "#a32632";
+        formMessage.textContent =
+            "Submission failed (" + (error.code || error.message || "error") + "). Please check your internet connection and try again.";
+    }finally{
+        checkSubmissionWindow();
+        submitButton.textContent = "SUBMIT FOR REVIEW";
+    }
+});
+
+/* INITIALISE */
+document.getElementById("todayDate").textContent =
+    new Date().toLocaleDateString("en-IN", {
+        day:"numeric",
+        month:"long",
+        year:"numeric"
+    });
+
+checkSubmissionWindow();
+loadArticles();
+
+/* refresh published articles every 60 seconds */
+setInterval(loadArticles, 60000);
+
+</script>
 </body>
 </html>
-l
